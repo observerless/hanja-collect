@@ -1056,9 +1056,11 @@ function turnPage(delta){
   bookState.page = np;
   state.openEntry = null; state.editing = null; state.deleting = null;
   renderBook();
-  const el = $("#book");
-  if (el){
-    const top = el.getBoundingClientRect().top + window.scrollY - 76;
+  const bar = $(".topbar");
+  const barH = bar ? bar.getBoundingClientRect().height : 60;
+  const host = $("#view-book");
+  if (host){
+    const top = host.getBoundingClientRect().top + window.scrollY - barH;
     if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
   }
 }
