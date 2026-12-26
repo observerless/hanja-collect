@@ -866,6 +866,100 @@
     .wd-btns .btn{font-size:12.5px;min-height:46px}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+  /* ── 현판 (懸板): 한국 문화유산 현판 한자 — 독립 열람 탭 ── */
+  #view-heritage{
+    --h-ink:#243a30; --h-green:#315b49; --h-gold:#b18a4a;
+    --h-soft:#e9efe8; --h-line:#dfe4da;
+    max-width:1200px;margin:14px auto 64px;padding:0 22px;
+  }
+  .heritage-tools{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .heritage-tools .searchwrap{flex:1;min-width:0}
+  #heritageSearch{width:100%;min-height:40px;border:1px solid #d8d4c8;border-radius:3px;background:rgba(253,252,247,.92);padding:0 12px;font-family:inherit;font-size:14px;color:var(--ink)}
+  #heritageSearch:focus{outline:2px solid var(--h-green);outline-offset:-1px;border-color:transparent}
+  .heritage-wrap{min-width:0}
+  .hchips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 22px 2px;margin:0;position:relative;z-index:1}
+  .hchips::-webkit-scrollbar{display:none}
+  .hchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid #d8d4c8;border-radius:99px;background:rgba(255,255,255,.45);color:#566055;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .hchip b{font-family:var(--mono);font-size:10px;font-weight:600;opacity:.7}
+  .hchip[aria-pressed="true"]{background:var(--h-green);border-color:var(--h-green);color:#fff}
+  .hchip[aria-pressed="true"] b{opacity:.85}
+  .heritage-ctrl{display:flex;align-items:center;gap:8px;margin:8px 22px 0;padding:9px 0 8px;border-bottom:1px solid var(--h-line);position:relative;z-index:1}
+  .heritage-summary{flex:1;min-width:0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .heritage-summary b{color:var(--h-ink);font-weight:800}
+  #heritageMask{margin-left:auto}
+  #heritageMask[aria-pressed="true"]{background:var(--h-green);border-color:var(--h-green);color:#fff}
+  .heritage-body{padding:4px 22px 10px;position:relative;z-index:1}
+  .hsection{margin:18px 0 6px}
+  .hsection:first-child{margin-top:10px}
+  .hsec-head{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;padding:0 0 7px;border-bottom:1.5px solid var(--h-ink)}
+  .hsec-title{margin:0;font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--h-green);line-height:1.3;padding-left:10px;border-left:4px solid var(--h-gold)}
+  .hsec-n{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .hsec-ext{font-size:9.5px;font-weight:700;color:#7a5a1e;background:rgba(177,138,74,.15);border-radius:2px;padding:1px 5px;white-space:nowrap}
+  .heritage-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .hcard{position:relative;border:1px solid var(--h-line);border-radius:3px;background:var(--card);min-width:0}
+  .hcard:hover{border-color:#bccbc0}
+  .hmain{display:flex;align-items:center;gap:11px;width:100%;padding:9px 44px 9px 10px;border:none;background:none;text-align:left;font-family:inherit;color:inherit;border-radius:3px}
+  button.hmain{cursor:pointer}
+  button.hmain:focus-visible{outline:2px solid var(--h-green);outline-offset:-2px}
+  .hhan{flex:0 0 auto;width:92px;min-height:64px;padding:5px 4px;display:grid;place-items:center;border-radius:2px;background:linear-gradient(180deg,#eff3ee 0%,#e5ece4 100%);box-shadow:inset 0 0 0 1px rgba(49,91,73,.10);font-family:var(--hanja);font-size:30px;font-weight:600;line-height:1.12;color:#22372d;letter-spacing:0;text-align:center;word-break:break-all}
+  .hcard[data-len="1"] .hhan{font-size:40px}
+  .hcard[data-len="2"] .hhan{font-size:33px}
+  .hcard[data-len="3"] .hhan{font-size:26px}
+  .hcard[data-len="4"] .hhan{font-size:20px}
+  .hcard[data-len="5"] .hhan{font-size:16.5px}
+  .hbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .hhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px}
+  .hread{font-size:16.5px;font-weight:800;color:var(--h-ink);letter-spacing:-.01em;line-height:1.25}
+  .hbadge{font-size:9.5px;font-weight:700;color:#7a5a1e;background:rgba(177,138,74,.16);border-radius:2px;padding:1px 5px;line-height:1.4;white-space:nowrap}
+  .hsite{font-size:9.5px;font-weight:700;color:var(--h-green);background:rgba(49,91,73,.10);border-radius:2px;padding:1px 5px;line-height:1.4;white-space:nowrap}
+  .hparts{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:11.5px;color:#54655a;line-height:1.45}
+  .hpt{white-space:nowrap}
+  .hpt b{font-family:var(--hanja);font-size:13.5px;font-weight:700;color:var(--h-green);margin-right:3px}
+  .hnote{font-size:12.5px;line-height:1.55;color:#3d4a43;overflow-wrap:anywhere;word-break:keep-all}
+  .hcard.is-masked .hnote{color:var(--h-green);font-weight:700}
+  .hcopy{position:absolute;top:8px;right:8px;min-height:26px;padding:0 8px;border:1px solid #d5d2c8;border-radius:2px;background:rgba(255,255,255,.7);color:#5a655c;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .hcopy:hover{border-color:var(--h-green);color:var(--h-green)}
+  .hcopy:focus-visible{outline:2px solid var(--h-green);outline-offset:2px}
+  .heritage-more{margin:6px 22px 12px;display:flex;justify-content:center;position:relative;z-index:1}
+  .heritage-more button{min-height:40px;padding:0 18px;border:1px solid #d5d2c8;border-radius:3px;background:rgba(255,255,255,.55);color:var(--h-green);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .heritage-more button:hover{background:var(--h-soft);border-color:#b9c8bc}
+  .heritage-foot-note{max-width:100%;margin:12px 2px 0;font-size:11px;line-height:1.65;color:var(--muted)}
+  .heritage-foot-note b{color:var(--h-ink);font-weight:700}
+  .heritage-src{margin-top:8px;border-top:1px solid var(--h-line);padding-top:8px}
+  .heritage-src summary{cursor:pointer;font-weight:700;color:var(--h-green);font-size:11.5px}
+  .heritage-src ul{margin:6px 0 0;padding-left:16px}
+  .heritage-src li{margin:2px 0}
+  .heritage-src a{color:var(--accent-2);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .heritage-empty{padding:44px 12px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .heritage-empty p{margin:0 0 12px}
+  @media (min-width:900px){
+    .heritage-grid{grid-template-columns:1fr 1fr;gap:10px}
+  }
+  @media (max-width:760px){
+    #view-heritage{margin:10px auto 46px;padding:0 8px}
+    .heritage-tools{padding:0 2px;margin-bottom:8px}
+    #heritageSearch{font-size:16px}
+    .hchips{padding:8px 10px 2px}
+    .heritage-ctrl{margin:6px 10px 0;padding:8px 0 7px;gap:6px;flex-wrap:wrap}
+    .heritage-summary{order:3;flex:0 0 100%;font-size:10.5px;line-height:1.4}
+    .heritage-body{padding:2px 10px 8px}
+    .hsec-title{font-size:14.5px}
+    .heritage-grid{grid-template-columns:1fr;gap:6px}
+    .hmain{gap:9px;padding:8px 40px 8px 8px}
+    .hhan{width:72px;min-height:54px;padding:4px 3px}
+    .hcard[data-len="1"] .hhan{font-size:34px}
+    .hcard[data-len="2"] .hhan{font-size:28px}
+    .hcard[data-len="3"] .hhan{font-size:22px}
+    .hcard[data-len="4"] .hhan{font-size:17px}
+    .hcard[data-len="5"] .hhan{font-size:14px}
+    .hread{font-size:15.5px}
+    .hparts{font-size:10.5px;gap:2px 9px}
+    .hpt b{font-size:12.5px}
+    .hnote{font-size:11.5px;line-height:1.5}
+    .hcopy{top:6px;right:6px;min-height:24px;padding:0 7px;font-size:10px}
+    .heritage-more{margin:4px 10px 10px}
+  }
+
 </style>
 </head>
 <body>
@@ -887,6 +981,7 @@
       <button class="tab" type="button" role="tab" data-view="learn" aria-selected="false">익히기<span class="tab-n" id="tabLearnN">0</span></button>
       <button class="tab" type="button" role="tab" data-view="archive" aria-selected="false">보관</button>
       <button class="tab" type="button" role="tab" data-view="exams" aria-selected="false">기출문제<span class="tab-n" id="tabExamN">36</span></button>
+      <button class="tab" type="button" role="tab" data-view="heritage" aria-selected="false">현판<span class="tab-n" id="tabHeritageN">0</span></button>
     </nav>
     <button class="add-cta" id="openAdd" type="button">＋ 오늘 한자 담기</button>
   </div>
@@ -1083,6 +1178,52 @@
       </div>
     </div>
   </section>
+  <!-- ═══════════ 현판 (懸板) ═══════════ -->
+  <section id="view-heritage" aria-label="현판" hidden>
+    <div class="heritage-tools">
+      <div class="searchwrap">
+        <input id="heritageSearch" type="search" placeholder="현판 찾기 — 한자 · 독음 · 뜻 · 풀이" autocomplete="off" aria-label="현판 찾기">
+      </div>
+    </div>
+    <div class="heritage-wrap">
+      <div class="book heritage-book">
+        <div class="book-runhead">
+          <span class="rh-title">采字 <em>懸板</em></span>
+          <span class="rh-meta">한국 문화유산 현판 한자 <b id="hRunTotal">0</b>개 · 원본 <b id="hRunOrig">0</b> + 확장 <b id="hRunExt">0</b></span>
+        </div>
+        <div class="hchips" id="heritageChips" role="group" aria-label="현판 분류"></div>
+        <div class="heritage-ctrl">
+          <span class="heritage-summary" id="heritageSummary"></span>
+          <button type="button" class="wctrl" id="heritageMask" aria-pressed="false">뜻 가리기</button>
+        </div>
+        <div class="heritage-body" id="heritageBody"></div>
+        <div class="heritage-more" id="heritageMoreWrap" hidden><button type="button" id="heritageMore">더 보기</button></div>
+        <footer class="book-foot">
+          <span class="foot-left" id="hFootLeft"></span>
+          <div class="foot-right">
+            <span class="foot-day" id="hFootCat">전체</span>
+            <span class="foot-page" id="hFootShown">0</span>
+          </div>
+        </footer>
+      </div>
+      <div class="heritage-foot-note">
+        <p style="margin:0">학습용 정리본입니다. 일부 전각 명칭과 풀이에는 사찰·유적별 차이가 있습니다. 실제 현판 표기와 역사적 유래는 현장 안내 및 문화유산 자료로 교차 확인하세요.</p>
+        <p style="margin:6px 0 0">원본 <b id="hNoteOrig">0</b>개는 보내 주신 『한국 문화유산 현판 한자 노트』를 그대로 옮겼고, 확장 <b id="hNoteExt">0</b>개는 국가유산청·궁능유적본부 등 공식 자료로 한자·독음·훈음을 확인해 덧붙였습니다. 이 탭의 항목은 암기 영역(책 보기·100자 표·단어·익히기·보관·기출문제)에 더해지지 않습니다.</p>
+        <details class="heritage-src">
+          <summary>자료·출처 보기</summary>
+          <ul>
+            <li><a href="https://www.heritage.go.kr" target="_blank" rel="noopener">국가유산포털 — 국가유산 검색·안내판</a></li>
+            <li><a href="https://royal.khs.go.kr" target="_blank" rel="noopener">궁능유적본부 — 궁능 소개·관람 안내</a></li>
+            <li><a href="https://www.khs.go.kr" target="_blank" rel="noopener">국가유산청 — ‘궁궐의 현판’·『조선왕실의 현판Ⅰ』 자료</a></li>
+            <li><a href="https://encykorea.aks.ac.kr" target="_blank" rel="noopener">한국민족문화대백과사전 — 전각·서원·누정 항목</a></li>
+            <li><a href="https://www.visitsuwon.or.kr" target="_blank" rel="noopener">수원화성관광 — 수원 화성 시설물 소개</a></li>
+            <li><a href="http://www.bulguksa.or.kr" target="_blank" rel="noopener">세계문화유산 불국사 — 전각 소개</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ── 한자 담기 시트 ── -->
@@ -2004,6 +2145,160 @@ function goBookChar(c){
     el.classList.add("is-jump");
     setTimeout(() => el.classList.remove("is-jump"), 1500);
   }
+}
+
+
+/* ══════════ 01d · 현판(懸板): 한국 문화유산 현판 한자 — 독립 열람 탭 ══════════
+   ※ 이 데이터는 암기 영역(책 보기·100자 표·단어·익히기·보관·기출문제)과 완전히 분리되어 있다.
+      HERITAGE_ITEMS는 COLLECT·WORD_ITEMS·BOOK_DAY 등과 연결되지 않으며 localStorage에도 쓰지 않는다. */
+const HERITAGE_SECTIONS = [{"title": "경복궁 · 문과 출입 공간", "chip": "경복궁 문·출입"}, {"title": "경복궁 · 정치와 업무 공간", "chip": "경복궁 정치·업무"}, {"title": "경복궁 · 왕실 생활과 휴식 공간", "chip": "경복궁 생활·휴식"}, {"title": "경복궁 · 동궁", "chip": "경복궁 동궁"}, {"title": "사찰에서 자주 보는 전각", "chip": "사찰 전각"}, {"title": "유교·서원·역사 유적", "chip": "유교·서원·유적"}, {"title": "현판에서 자주 만나는 공통 글자", "chip": "공통 글자"}, {"title": "자주 보이는 두 글자 어휘", "chip": "두 글자 어휘"}, {"title": "창덕궁 · 덕수궁 · 창경궁", "chip": "창덕궁·덕수궁·창경궁"}, {"title": "서울 도성 · 수원 화성", "chip": "서울 도성·수원 화성"}];
+const HERITAGE_ITEMS = [{"s": 0, "h": "光化門", "r": "광화문", "m": "光 빛 광 · 化 될 화 · 門 문 문", "n": "왕의 덕과 교화가 널리 퍼진다는 뜻", "ext": 0, "id": 0}, {"s": 0, "h": "興禮門", "r": "흥례문", "m": "興 일어날 흥 · 禮 예도 례 · 門 문 문", "n": "예와 예법을 일으킨다는 뜻", "ext": 0, "id": 1}, {"s": 0, "h": "勤政門", "r": "근정문", "m": "勤 부지런할 근 · 政 정사 정 · 門 문 문", "n": "정사에 부지런하라는 뜻", "ext": 0, "id": 2}, {"s": 0, "h": "建春門", "r": "건춘문", "m": "建 세울 건 · 春 봄 춘 · 門 문 문", "n": "봄을 세운다는 뜻", "ext": 0, "id": 3}, {"s": 0, "h": "迎秋門", "r": "영추문", "m": "迎 맞을 영 · 秋 가을 추 · 門 문 문", "n": "가을을 맞이한다는 뜻", "ext": 0, "id": 4}, {"s": 0, "h": "神武門", "r": "신무문", "m": "神 신령할 신 · 武 굳셀 무 · 門 문 문", "n": "신령하고 굳센 무를 나타내는 문", "ext": 0, "id": 5}, {"s": 1, "h": "勤政殿", "r": "근정전", "m": "勤 부지런할 근 · 政 정사 정 · 殿 전각 전", "n": "정치를 부지런히 하라는 뜻", "ext": 0, "id": 6}, {"s": 1, "h": "思政殿", "r": "사정전", "m": "思 생각 사 · 政 정사 정 · 殿 전각 전", "n": "정사를 깊이 생각하는 전각", "ext": 0, "id": 7}, {"s": 1, "h": "萬春殿", "r": "만춘전", "m": "萬 일만 만 · 春 봄 춘 · 殿 전각 전", "n": "만 년의 봄을 기원하는 이름", "ext": 0, "id": 8}, {"s": 1, "h": "千秋殿", "r": "천추전", "m": "千 일천 천 · 秋 가을 추 · 殿 전각 전", "n": "오랜 세월을 상징하는 이름", "ext": 0, "id": 9}, {"s": 1, "h": "修政殿", "r": "수정전", "m": "修 닦을 수 · 政 정사 정 · 殿 전각 전", "n": "정사를 닦고 다스리는 전각", "ext": 0, "id": 10}, {"s": 2, "h": "康寧殿", "r": "강녕전", "m": "康 편안할 강 · 寧 편안할 녕 · 殿 전각 전", "n": "건강하고 평안하기를 바라는 전각", "ext": 0, "id": 11}, {"s": 2, "h": "交泰殿", "r": "교태전", "m": "交 사귈 교 · 泰 클 태 · 殿 전각 전", "n": "음양의 조화와 태평을 상징", "ext": 0, "id": 12}, {"s": 2, "h": "延生殿", "r": "연생전", "m": "延 늘일 연 · 生 날 생 · 殿 전각 전", "n": "생명을 이어간다는 뜻", "ext": 0, "id": 13}, {"s": 2, "h": "慶成殿", "r": "경성전", "m": "慶 경사 경 · 成 이룰 성 · 殿 전각 전", "n": "경사스럽게 이룬다는 뜻", "ext": 0, "id": 14}, {"s": 2, "h": "含元殿", "r": "함원전", "m": "含 머금을 함 · 元 으뜸 원 · 殿 전각 전", "n": "근본과 으뜸을 머금는다는 뜻", "ext": 0, "id": 15}, {"s": 2, "h": "峨嵋山", "r": "아미산", "m": "峨 높을 아 · 嵋 산 이름 미 · 山 뫼 산", "n": "교태전 후원의 화계 이름", "ext": 0, "id": 16}, {"s": 2, "h": "慶會樓", "r": "경회루", "m": "慶 경사 경 · 會 모일 회 · 樓 다락 루", "n": "경사스러운 모임의 누각", "ext": 0, "id": 17}, {"s": 2, "h": "香遠亭", "r": "향원정", "m": "香 향기 향 · 遠 멀 원 · 亭 정자 정", "n": "향기가 멀리 퍼지는 정자", "ext": 0, "id": 18}, {"s": 2, "h": "慈慶殿", "r": "자경전", "m": "慈 사랑 자 · 慶 경사 경 · 殿 전각 전", "n": "자애와 경사를 담은 전각", "ext": 0, "id": 19}, {"s": 2, "h": "集玉齋", "r": "집옥재", "m": "集 모을 집 · 玉 구슬 옥 · 齋 집 재", "n": "귀한 것을 모으는 집", "ext": 0, "id": 20}, {"s": 2, "h": "乾清宮", "r": "건청궁", "m": "乾 하늘 건 · 清 맑을 청 · 宮 집 궁", "n": "고종이 거처하던 경복궁 북쪽의 궁궐 — 을미사변 현장", "site": "경복궁", "ext": 1, "id": 21}, {"s": 3, "h": "資善堂", "r": "자선당", "m": "資 바탕 자 · 善 착할 선 · 堂 집 당", "n": "선을 바탕으로 삼는 집", "ext": 0, "id": 22}, {"s": 3, "h": "丕顯閣", "r": "비현각", "m": "丕 클 비 · 顯 나타날 현 · 閣 누각 각", "n": "크게 드러남을 뜻하는 이름", "ext": 0, "id": 23}, {"s": 3, "h": "繼照堂", "r": "계조당", "m": "繼 이을 계 · 照 비출 조 · 堂 집 당", "n": "빛을 이어간다는 뜻", "ext": 0, "id": 24}, {"s": 4, "h": "大雄殿", "r": "대웅전", "m": "大 큰 대 · 雄 영웅 웅 · 殿 전각 전", "n": "석가모니불을 모시는 중심 전각", "ext": 0, "id": 25}, {"s": 4, "h": "大雄寶殿", "r": "대웅보전", "m": "大 큰 대 · 雄 영웅 웅 · 寶 보배 보 · 殿 전각 전", "n": "대웅전의 존칭형 명칭", "ext": 0, "id": 26}, {"s": 4, "h": "極樂殿", "r": "극락전", "m": "極 다할 극 · 樂 즐거울 락 · 殿 전각 전", "n": "극락정토를 상징하는 전각", "ext": 0, "id": 27}, {"s": 4, "h": "無量壽殿", "r": "무량수전", "m": "無 없을 무 · 量 헤아릴 량 · 壽 목숨 수 · 殿 전각 전", "n": "무량수불을 모시는 전각", "ext": 0, "id": 28}, {"s": 4, "h": "藥師殿", "r": "약사전", "m": "藥 약 약 · 師 스승 사 · 殿 전각 전", "n": "약사여래를 모시는 전각", "ext": 0, "id": 29}, {"s": 4, "h": "觀音殿", "r": "관음전", "m": "觀 볼 관 · 音 소리 음 · 殿 전각 전", "n": "관세음보살을 모시는 전각", "ext": 0, "id": 30}, {"s": 4, "h": "圓通殿", "r": "원통전", "m": "圓 둥글 원 · 通 통할 통 · 殿 전각 전", "n": "관세음보살의 원융한 자비와 지혜를 상징", "ext": 0, "id": 31}, {"s": 4, "h": "冥府殿", "r": "명부전", "m": "冥 어두울 명 · 府 관청 부 · 殿 전각 전", "n": "명부의 여러 존상을 모시는 전각", "ext": 0, "id": 32}, {"s": 4, "h": "羅漢殿", "r": "나한전", "m": "羅 벌일 라 · 漢 한나라 한 · 殿 전각 전", "n": "나한을 모시는 전각", "ext": 0, "id": 33}, {"s": 4, "h": "三聖閣", "r": "삼성각", "m": "三 석 삼 · 聖 성인 성 · 閣 누각 각", "n": "산신·칠성·독성 등을 모시는 전각인 경우가 많음", "ext": 0, "id": 34}, {"s": 4, "h": "山神閣", "r": "산신각", "m": "山 뫼 산 · 神 신령 신 · 閣 누각 각", "n": "산신을 모시는 전각", "ext": 0, "id": 35}, {"s": 4, "h": "七星閣", "r": "칠성각", "m": "七 일곱 칠 · 星 별 성 · 閣 누각 각", "n": "칠성을 모시는 전각", "ext": 0, "id": 36}, {"s": 4, "h": "祖師堂", "r": "조사당", "m": "祖 할아비 조 · 師 스승 사 · 堂 집 당", "n": "종파의 조사나 고승을 기리는 공간", "ext": 0, "id": 37}, {"s": 4, "h": "紫霞門", "r": "자하문", "m": "紫 자줏빛 자 · 霞 노을 하 · 門 문 문", "n": "불국사 대웅전으로 드는 중문 — 자줏빛 노을이 서린 문", "site": "경주 불국사", "ext": 1, "id": 38}, {"s": 4, "h": "安養門", "r": "안양문", "m": "安 편안할 안 · 養 기를 양 · 門 문 문", "n": "불국사 극락전으로 드는 중문 — ‘안양’은 극락을 뜻함", "site": "경주 불국사", "ext": 1, "id": 39}, {"s": 4, "h": "梵鍾閣", "r": "범종각", "m": "梵 범어 범 · 鍾 쇠북 종 · 閣 누각 각", "n": "범종을 매달아 두는 사찰의 종각", "site": "사찰 공통", "ext": 1, "id": 40}, {"s": 4, "h": "天王門", "r": "천왕문", "m": "天 하늘 천 · 王 임금 왕 · 門 문 문", "n": "사천왕을 모셔 도량을 지키는 사찰의 문", "site": "사찰 공통", "ext": 1, "id": 41}, {"s": 4, "h": "一柱門", "r": "일주문", "m": "一 한 일 · 柱 기둥 주 · 門 문 문", "n": "기둥 한 줄로 세운 사찰의 첫 문 — 일심을 상징", "site": "사찰 공통", "ext": 1, "id": 42}, {"s": 4, "h": "不二門", "r": "불이문", "m": "不 아닐 불 · 二 두 이 · 門 문 문", "n": "‘진리는 둘이 아니다’라는 불이의 이치를 새긴 문", "site": "사찰 공통", "ext": 1, "id": 43}, {"s": 4, "h": "捌相殿", "r": "팔상전", "m": "捌 여덟 팔 · 相 서로 상 · 殿 전각 전", "n": "석가모니의 생애를 여덟 장면으로 그린 팔상도를 모신 전각", "site": "보은 법주사", "ext": 1, "id": 44}, {"s": 4, "h": "藏經板殿", "r": "장경판전", "m": "藏 감출 장 · 經 글 경 · 板 널 판 · 殿 전각 전", "n": "팔만대장경 경판을 보관하는 해인사의 판전", "site": "합천 해인사", "ext": 1, "id": 45}, {"s": 4, "h": "安養樓", "r": "안양루", "m": "安 편안할 안 · 養 기를 양 · 樓 다락 루", "n": "부석사 무량수전 앞 누각 — 앞면은 安養樓, 뒷면은 安養門 현판", "site": "영주 부석사", "ext": 1, "id": 46}, {"s": 5, "h": "明倫堂", "r": "명륜당", "m": "明 밝을 명 · 倫 인륜 륜 · 堂 집 당", "n": "인륜을 밝히고 가르치는 공간", "ext": 0, "id": 47}, {"s": 5, "h": "崇禮門", "r": "숭례문", "m": "崇 높일 숭 · 禮 예도 례 · 門 문 문", "n": "예를 숭상한다는 뜻", "ext": 0, "id": 48}, {"s": 5, "h": "仁義禮智信", "r": "인의예지신", "m": "仁 어질 인 · 義 옳을 의 · 禮 예도 례 · 智 지혜 지 · 信 믿을 신", "n": "유교의 다섯 덕목", "ext": 0, "id": 49}, {"s": 5, "h": "陶山書院", "r": "도산서원", "m": "陶 질그릇 도 · 山 뫼 산 · 書 글 서 · 院 집 원", "n": "퇴계 이황을 모신 안동의 서원 — 세계유산 ‘한국의 서원’", "site": "안동", "ext": 1, "id": 50}, {"s": 5, "h": "紹修書院", "r": "소수서원", "m": "紹 이을 소 · 修 닦을 수 · 書 글 서 · 院 집 원", "n": "우리나라 최초의 사액서원 — ‘교학을 이어 닦게 하라’는 뜻", "site": "영주", "ext": 1, "id": 51}, {"s": 5, "h": "屛山書院", "r": "병산서원", "m": "屛 병풍 병 · 山 뫼 산 · 書 글 서 · 院 집 원", "n": "서애 류성룡을 모신 안동의 서원 — 병풍처럼 펼쳐진 산", "site": "안동", "ext": 1, "id": 52}, {"s": 5, "h": "廣寒樓", "r": "광한루", "m": "廣 넓을 광 · 寒 찰 한 · 樓 다락 루", "n": "달나라 광한궁을 본떠 이른 남원의 누각", "site": "남원", "ext": 1, "id": 53}, {"s": 5, "h": "矗石樓", "r": "촉석루", "m": "矗 우뚝 솟을 촉 · 石 돌 석 · 樓 다락 루", "n": "남강 벼랑 위에 우뚝 솟은 진주의 누각 — 영남 제일의 명승", "site": "진주", "ext": 1, "id": 54}, {"s": 5, "h": "浮碧樓", "r": "부벽루", "m": "浮 뜰 부 · 碧 푸를 벽 · 樓 다락 루", "n": "대동강 청류벽에 떠 있는 듯한 평양의 누각 — 조선 3대 누각", "site": "평양", "ext": 1, "id": 55}, {"s": 6, "h": "殿", "r": "전", "m": "전각 전", "n": "궁궐·사찰의 주요 전각", "ext": 0, "id": 56}, {"s": 6, "h": "閣", "r": "각", "m": "누각 각", "n": "누각이나 별도 전각", "ext": 0, "id": 57}, {"s": 6, "h": "堂", "r": "당", "m": "집 당", "n": "강당·집·공간", "ext": 0, "id": 58}, {"s": 6, "h": "樓", "r": "루", "m": "다락 루", "n": "높은 누각", "ext": 0, "id": 59}, {"s": 6, "h": "亭", "r": "정", "m": "정자 정", "n": "정자", "ext": 0, "id": 60}, {"s": 6, "h": "門", "r": "문", "m": "문 문", "n": "문·출입구", "ext": 0, "id": 61}, {"s": 6, "h": "齋", "r": "재", "m": "집 재", "n": "서재·수양 공간 등", "ext": 0, "id": 62}, {"s": 6, "h": "軒", "r": "헌", "m": "집 헌", "n": "집·처마가 있는 공간", "ext": 0, "id": 63}, {"s": 6, "h": "祠", "r": "사", "m": "사당 사", "n": "제향 공간", "ext": 0, "id": 64}, {"s": 6, "h": "院", "r": "원", "m": "집 원", "n": "기관·공간", "ext": 0, "id": 65}, {"s": 6, "h": "館", "r": "관", "m": "집 관", "n": "관청·객사·시설", "ext": 0, "id": 66}, {"s": 6, "h": "宮", "r": "궁", "m": "집 궁", "n": "궁궐", "ext": 0, "id": 67}, {"s": 6, "h": "仁", "r": "인", "m": "어질 인", "n": "어짊", "ext": 0, "id": 68}, {"s": 6, "h": "義", "r": "의", "m": "옳을 의", "n": "의로움", "ext": 0, "id": 69}, {"s": 6, "h": "禮", "r": "례", "m": "예도 례", "n": "예절·예법", "ext": 0, "id": 70}, {"s": 6, "h": "智", "r": "지", "m": "지혜 지", "n": "지혜", "ext": 0, "id": 71}, {"s": 6, "h": "信", "r": "신", "m": "믿을 신", "n": "믿음", "ext": 0, "id": 72}, {"s": 6, "h": "忠", "r": "충", "m": "충성 충", "n": "충성", "ext": 0, "id": 73}, {"s": 6, "h": "孝", "r": "효", "m": "효도 효", "n": "효도", "ext": 0, "id": 74}, {"s": 6, "h": "德", "r": "덕", "m": "덕 덕", "n": "덕·덕행", "ext": 0, "id": 75}, {"s": 6, "h": "文", "r": "문", "m": "글월 문", "n": "글·문치·학문", "ext": 0, "id": 76}, {"s": 6, "h": "學", "r": "학", "m": "배울 학", "n": "학문", "ext": 0, "id": 77}, {"s": 6, "h": "佛", "r": "불", "m": "부처 불", "n": "부처", "ext": 0, "id": 78}, {"s": 6, "h": "法", "r": "법", "m": "법 법", "n": "불법·법도", "ext": 0, "id": 79}, {"s": 6, "h": "僧", "r": "승", "m": "중 승", "n": "승려", "ext": 0, "id": 80}, {"s": 6, "h": "山", "r": "산", "m": "뫼 산", "n": "산", "ext": 0, "id": 81}, {"s": 6, "h": "水", "r": "수", "m": "물 수", "n": "물", "ext": 0, "id": 82}, {"s": 6, "h": "月", "r": "월", "m": "달 월", "n": "달", "ext": 0, "id": 83}, {"s": 6, "h": "日", "r": "일", "m": "날 일", "n": "해·날", "ext": 0, "id": 84}, {"s": 6, "h": "天", "r": "천", "m": "하늘 천", "n": "하늘", "ext": 0, "id": 85}, {"s": 6, "h": "地", "r": "지", "m": "땅 지", "n": "땅", "ext": 0, "id": 86}, {"s": 6, "h": "壽", "r": "수", "m": "목숨 수", "n": "장수", "ext": 0, "id": 87}, {"s": 6, "h": "寺", "r": "사", "m": "절 사", "n": "절·사찰", "site": "사찰", "ext": 1, "id": 88}, {"s": 6, "h": "臺", "r": "대", "m": "대 대", "n": "높은 대·돈대", "site": "누대", "ext": 1, "id": 89}, {"s": 6, "h": "城", "r": "성", "m": "성 성", "n": "성·도성", "site": "성곽", "ext": 1, "id": 90}, {"s": 6, "h": "橋", "r": "교", "m": "다리 교", "n": "다리", "site": "다리", "ext": 1, "id": 91}, {"s": 6, "h": "泉", "r": "천", "m": "샘 천", "n": "샘", "site": "샘", "ext": 1, "id": 92}, {"s": 6, "h": "塔", "r": "탑", "m": "탑 탑", "n": "탑", "site": "탑", "ext": 1, "id": 93}, {"s": 6, "h": "花", "r": "화", "m": "꽃 화", "n": "꽃", "site": "꽃", "ext": 1, "id": 94}, {"s": 6, "h": "柳", "r": "류", "m": "버들 류", "n": "버드나무", "site": "버들", "ext": 1, "id": 95}, {"s": 6, "h": "雲", "r": "운", "m": "구름 운", "n": "구름", "site": "구름", "ext": 1, "id": 96}, {"s": 6, "h": "春", "r": "춘", "m": "봄 춘", "n": "봄", "site": "봄", "ext": 1, "id": 97}, {"s": 6, "h": "秋", "r": "추", "m": "가을 추", "n": "가을", "site": "가을", "ext": 1, "id": 98}, {"s": 6, "h": "和", "r": "화", "m": "화할 화", "n": "화함·조화", "site": "조화", "ext": 1, "id": 99}, {"s": 6, "h": "安", "r": "안", "m": "편안할 안", "n": "편안함", "site": "편안", "ext": 1, "id": 100}, {"s": 6, "h": "明", "r": "명", "m": "밝을 명", "n": "밝음", "site": "밝음", "ext": 1, "id": 101}, {"s": 6, "h": "正", "r": "정", "m": "바를 정", "n": "바름·으뜸", "site": "바름", "ext": 1, "id": 102}, {"s": 6, "h": "大", "r": "대", "m": "큰 대", "n": "큼", "site": "큼", "ext": 1, "id": 103}, {"s": 6, "h": "光", "r": "광", "m": "빛 광", "n": "빛", "site": "빛", "ext": 1, "id": 104}, {"s": 6, "h": "化", "r": "화", "m": "될 화", "n": "됨·교화", "site": "교화", "ext": 1, "id": 105}, {"s": 6, "h": "樂", "r": "락", "m": "즐거울 락", "n": "즐거움", "site": "즐거움", "ext": 1, "id": 106}, {"s": 7, "h": "光化", "r": "광화", "m": "光 빛 광 · 化 될 화", "n": "빛과 교화", "ext": 0, "id": 107}, {"s": 7, "h": "勤政", "r": "근정", "m": "勤 부지런할 근 · 政 정사 정", "n": "정사에 부지런함", "ext": 0, "id": 108}, {"s": 7, "h": "康寧", "r": "강녕", "m": "康 편안할 강 · 寧 편안할 녕", "n": "건강하고 평안함", "ext": 0, "id": 109}, {"s": 7, "h": "極樂", "r": "극락", "m": "極 다할 극 · 樂 즐거울 락", "n": "지극한 즐거움·불교의 극락", "ext": 0, "id": 110}, {"s": 7, "h": "無量", "r": "무량", "m": "無 없을 무 · 量 헤아릴 량", "n": "헤아릴 수 없음", "ext": 0, "id": 111}, {"s": 7, "h": "壽福", "r": "수복", "m": "壽 목숨 수 · 福 복 복", "n": "장수와 복", "ext": 0, "id": 112}, {"s": 7, "h": "華嚴", "r": "화엄", "m": "華 빛날 화 · 嚴 엄할 엄", "n": "불교 화엄 사상", "ext": 0, "id": 113}, {"s": 7, "h": "圓通", "r": "원통", "m": "圓 둥글 원 · 通 통할 통", "n": "두루 통함", "ext": 0, "id": 114}, {"s": 7, "h": "明倫", "r": "명륜", "m": "明 밝을 명 · 倫 인륜 륜", "n": "인륜을 밝힘", "ext": 0, "id": 115}, {"s": 7, "h": "崇禮", "r": "숭례", "m": "崇 높일 숭 · 禮 예도 례", "n": "예를 숭상함", "ext": 0, "id": 116}, {"s": 7, "h": "萬壽", "r": "만수", "m": "萬 일만 만 · 壽 목숨 수", "n": "오래 삶", "ext": 0, "id": 117}, {"s": 7, "h": "太平", "r": "태평", "m": "太 클 태 · 平 평평할 평", "n": "평화롭고 안정됨", "ext": 0, "id": 118}, {"s": 7, "h": "仁政", "r": "인정", "m": "仁 어질 인 · 政 정사 정", "n": "어진 정치", "site": "정치", "ext": 1, "id": 119}, {"s": 7, "h": "敦化", "r": "돈화", "m": "敦 도타울 돈 · 化 될 화", "n": "덕을 도타이 하여 교화함", "site": "교화", "ext": 1, "id": 120}, {"s": 7, "h": "弘化", "r": "홍화", "m": "弘 넓을 홍 · 化 될 화", "n": "덕을 넓혀 교화함", "site": "교화", "ext": 1, "id": 121}, {"s": 7, "h": "中和", "r": "중화", "m": "中 가운데 중 · 和 화할 화", "n": "중용과 조화", "site": "조화", "ext": 1, "id": 122}, {"s": 7, "h": "明政", "r": "명정", "m": "明 밝을 명 · 政 정사 정", "n": "정사를 밝힘", "site": "정치", "ext": 1, "id": 123}, {"s": 7, "h": "通明", "r": "통명", "m": "通 통할 통 · 明 밝을 명", "n": "통달하여 밝음", "site": "밝음", "ext": 1, "id": 124}, {"s": 7, "h": "樂善", "r": "낙선", "m": "樂 즐거울 락 · 善 착할 선", "n": "선을 즐김", "site": "선", "ext": 1, "id": 125}, {"s": 7, "h": "長安", "r": "장안", "m": "長 긴 장 · 安 편안할 안", "n": "길고 편안함", "site": "평안", "ext": 1, "id": 126}, {"s": 7, "h": "八達", "r": "팔달", "m": "八 여덟 팔 · 達 통할 달", "n": "여덟 방향으로 통달함", "site": "통달", "ext": 1, "id": 127}, {"s": 7, "h": "安養", "r": "안양", "m": "安 편안할 안 · 養 기를 양", "n": "편안히 기름·극락", "site": "극락", "ext": 1, "id": 128}, {"s": 7, "h": "紫霞", "r": "자하", "m": "紫 자줏빛 자 · 霞 노을 하", "n": "보랏빛 노을", "site": "노을", "ext": 1, "id": 129}, {"s": 7, "h": "芙蓉", "r": "부용", "m": "芙 연꽃 부 · 蓉 연꽃 용", "n": "연꽃", "site": "연꽃", "ext": 1, "id": 130}, {"s": 8, "h": "敦化門", "r": "돈화문", "m": "敦 도타울 돈 · 化 될 화 · 門 문 문", "n": "창덕궁의 정문 — 덕을 도타이 하여 백성을 교화한다는 뜻", "site": "창덕궁", "ext": 1, "id": 131}, {"s": 8, "h": "仁政殿", "r": "인정전", "m": "仁 어질 인 · 政 정사 정 · 殿 전각 전", "n": "창덕궁의 정전 — ‘어진 정치’라는 뜻", "site": "창덕궁", "ext": 1, "id": 132}, {"s": 8, "h": "宣政殿", "r": "선정전", "m": "宣 베풀 선 · 政 정사 정 · 殿 전각 전", "n": "창덕궁의 편전 — 유일하게 청기와를 얹은 전각", "site": "창덕궁", "ext": 1, "id": 133}, {"s": 8, "h": "熙政堂", "r": "희정당", "m": "熙 빛날 희 · 政 정사 정 · 堂 집 당", "n": "창덕궁의 편전 — 1917년 화재 뒤 경복궁 강녕전을 옮겨 지음", "site": "창덕궁", "ext": 1, "id": 134}, {"s": 8, "h": "大造殿", "r": "대조전", "m": "大 큰 대 · 造 지을 조 · 殿 전각 전", "n": "창덕궁의 왕비 침전 — 1917년 화재 뒤 경복궁 교태전을 옮겨 지음", "site": "창덕궁", "ext": 1, "id": 135}, {"s": 8, "h": "樂善齋", "r": "낙선재", "m": "樂 즐거울 락 · 善 착할 선 · 齋 집 재", "n": "선을 즐긴다는 뜻의 창덕궁 별궁 — 마지막 황실 가족이 살던 곳", "site": "창덕궁", "ext": 1, "id": 136}, {"s": 8, "h": "宙合樓", "r": "주합루", "m": "宙 집 주 · 合 합할 합 · 樓 다락 루", "n": "부용지 언덕의 누각 — 규장각을 두고 왕실 도서를 모신 곳", "site": "창덕궁", "ext": 1, "id": 137}, {"s": 8, "h": "芙蓉亭", "r": "부용정", "m": "芙 연꽃 부 · 蓉 연꽃 용 · 亭 정자 정", "n": "부용지 연꽃 못에 면한 창덕궁 후원의 누각", "site": "창덕궁", "ext": 1, "id": 138}, {"s": 8, "h": "演慶堂", "r": "연경당", "m": "演 펼칠 연 · 慶 경사 경 · 堂 집 당", "n": "궁궐 안에 사대부 집처럼 지은 상류주택 — 경사스러운 잔치를 펼치던 곳", "site": "창덕궁", "ext": 1, "id": 139}, {"s": 8, "h": "大漢門", "r": "대한문", "m": "大 큰 대 · 漢 한나라 한 · 門 문 문", "n": "덕수궁의 정문 — ‘큰 하늘’, 한양이 창대해지기를 비는 이름", "site": "덕수궁", "ext": 1, "id": 140}, {"s": 8, "h": "中和殿", "r": "중화전", "m": "中 가운데 중 · 和 화할 화 · 殿 전각 전", "n": "덕수궁의 정전 — 중용과 조화를 뜻하는 이름", "site": "덕수궁", "ext": 1, "id": 141}, {"s": 8, "h": "靜觀軒", "r": "정관헌", "m": "靜 고요할 정 · 觀 볼 관 · 軒 집 헌", "n": "‘고요히 바라본다’는 뜻의 덕수궁 정자 — 고종이 연회를 열던 곳", "site": "덕수궁", "ext": 1, "id": 142}, {"s": 8, "h": "弘化門", "r": "홍화문", "m": "弘 넓을 홍 · 化 될 화 · 門 문 문", "n": "창경궁의 정문 — 덕을 넓혀 백성을 감화시킨다는 뜻", "site": "창경궁", "ext": 1, "id": 143}, {"s": 8, "h": "明政殿", "r": "명정전", "m": "明 밝을 명 · 政 정사 정 · 殿 전각 전", "n": "창경궁의 정전 — ‘정사를 밝힌다’는 뜻", "site": "창경궁", "ext": 1, "id": 144}, {"s": 8, "h": "通明殿", "r": "통명전", "m": "通 통할 통 · 明 밝을 명 · 殿 전각 전", "n": "창경궁 내전의 으뜸 전각 — 왕비의 침전", "site": "창경궁", "ext": 1, "id": 145}, {"s": 9, "h": "興仁之門", "r": "흥인지문", "m": "興 일어날 흥 · 仁 어질 인 · 之 갈 지 · 門 문 문", "n": "서울 도성의 동대문 — 땅의 기운을 보태려 ‘之’를 더한 이름", "site": "서울 도성", "ext": 1, "id": 146}, {"s": 9, "h": "敦義門", "r": "돈의문", "m": "敦 도타울 돈 · 義 옳을 의 · 門 문 문", "n": "서울 도성의 서대문 — ‘의로움을 돈독히 한다’는 뜻, 지금은 문이 남아 있지 않음", "site": "서울 도성", "ext": 1, "id": 147}, {"s": 9, "h": "肅靖門", "r": "숙정문", "m": "肅 엄숙할 숙 · 靖 편안할 정 · 門 문 문", "n": "서울 도성의 북대문 — 북방 경계를 엄하게 하여 도성을 평안하게 한다는 뜻", "site": "서울 도성", "ext": 1, "id": 148}, {"s": 9, "h": "普信閣", "r": "보신각", "m": "普 넓을 보 · 信 믿을 신 · 閣 누각 각", "n": "서울 종로의 종각 — 인의예지신 가운데 ‘信’을 담아 1895년 사액", "site": "서울 도성", "ext": 1, "id": 149}, {"s": 9, "h": "華虹門", "r": "화홍문", "m": "華 빛날 화 · 虹 무지개 홍 · 門 문 문", "n": "수원천 위 일곱 홍예 수문 위의 누각 — ‘화성의 무지개’라는 뜻", "site": "수원 화성", "ext": 1, "id": 150}, {"s": 9, "h": "八達門", "r": "팔달문", "m": "八 여덟 팔 · 達 통할 달 · 門 문 문", "n": "수원 화성의 남문 — 팔방으로 통한다는 ‘사통팔달’에서 온 이름", "site": "수원 화성", "ext": 1, "id": 151}, {"s": 9, "h": "長安門", "r": "장안문", "m": "長 긴 장 · 安 편안할 안 · 門 문 문", "n": "수원 화성의 북문이자 정문 — 수도를 상징하는 이름", "site": "수원 화성", "ext": 1, "id": 152}, {"s": 9, "h": "訪花隨柳亭", "r": "방화수류정", "m": "訪 찾을 방 · 花 꽃 화 · 隨 따를 수 · 柳 버들 류 · 亭 정자 정", "n": "‘꽃을 찾고 버들을 따라 노닌다’는 뜻의 수원 화성 동북각루", "site": "수원 화성", "ext": 1, "id": 153}, {"s": 9, "h": "鍊武臺", "r": "연무대", "m": "鍊 쇠 불릴 련 · 武 굳셀 무 · 臺 대 대", "n": "수원 화성 동장대 — 군사들이 무예를 닦던 곳", "site": "수원 화성", "ext": 1, "id": 154}, {"s": 9, "h": "華城將臺", "r": "화성장대", "m": "華 빛날 화 · 城 성 성 · 將 장수 장 · 臺 대 대", "n": "수원 화성 서장대의 편액 — 정조가 친히 지어 쓴 글씨", "site": "수원 화성", "ext": 1, "id": 155}, {"s": 9, "h": "華西門", "r": "화서문", "m": "華 빛날 화 · 西 서녘 서 · 門 문 문", "n": "수원 화성의 서문 — 채제공이 편액을 쓴 문", "site": "수원 화성", "ext": 1, "id": 156}];
+const HERITAGE_CHUNK = 60;
+const HERITAGE_ORIG_N = HERITAGE_ITEMS.filter(x => !x.ext).length;
+const HERITAGE_EXT_N = HERITAGE_ITEMS.filter(x => x.ext).length;
+const HERITAGE_SEC_N = HERITAGE_SECTIONS.map((_, si) => HERITAGE_ITEMS.filter(x => x.s === si).length);
+const heritageState = { cat:"all", search:"", masked:false, revealed:new Set(), limit:HERITAGE_CHUNK };
+
+function heritageFiltered(){
+  const q = heritageState.search.trim().toLowerCase();
+  return HERITAGE_ITEMS.filter(it => {
+    if (heritageState.cat !== "all" && it.s !== heritageState.cat) return false;
+    if (!q) return true;
+    const hay = [it.h, it.r, it.m, it.n, it.site || "", HERITAGE_SECTIONS[it.s].title].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+}
+function heritagePartsHtml(m){
+  return String(m || "").split(" · ").map(part => {
+    const sp = part.indexOf(" ");
+    const ch = sp > 0 ? part.slice(0, sp) : "";
+    const hun = sp > 0 ? part.slice(sp + 1) : part;
+    return `<span class="hpt">${ch ? `<b>${esc(ch)}</b>` : ""}${esc(hun)}</span>`;
+  }).join("");
+}
+function heritageCardHtml(it){
+  const masked = heritageState.masked && !heritageState.revealed.has(it.id);
+  const len = Array.from(it.h).length;
+  const inner = `<span class="hhan" aria-hidden="true">${esc(it.h)}</span>
+    <span class="hbody">
+      <span class="hhead"><b class="hread">${esc(it.r)}</b>${it.ext ? `<span class="hbadge">확장</span>` : ""}${it.site ? `<span class="hsite">${esc(it.site)}</span>` : ""}</span>
+      <span class="hparts">${heritagePartsHtml(it.m)}</span>
+      <span class="hnote">${masked ? "뜻이 가려져 있어요 — 눌러서 확인" : esc(it.n)}</span>
+    </span>`;
+  const main = heritageState.masked
+    ? `<button type="button" class="hmain" data-hreveal="${it.id}" aria-pressed="${masked ? "false" : "true"}" aria-label="${esc(it.h)} ${esc(it.r)} — ${masked ? "뜻 보기" : "뜻 다시 가리기"}">${inner}</button>`
+    : `<div class="hmain">${inner}</div>`;
+  return `<article class="hcard${masked ? " is-masked" : ""}" data-id="${it.id}" data-len="${len}">
+    ${main}
+    <button type="button" class="hcopy" data-hcopy="${esc(it.h)}" aria-label="${esc(it.h)} 복사">복사</button>
+  </article>`;
+}
+function renderHeritage(keepLimit){
+  const body = $("#heritageBody");
+  if (!body) return;
+  if (!keepLimit) heritageState.limit = HERITAGE_CHUNK;
+  const total = HERITAGE_ITEMS.length;
+  const setT = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  setT("#tabHeritageN", total.toLocaleString("ko-KR"));
+  setT("#hRunTotal", total.toLocaleString("ko-KR"));
+  setT("#hRunOrig", HERITAGE_ORIG_N.toLocaleString("ko-KR"));
+  setT("#hRunExt", HERITAGE_EXT_N.toLocaleString("ko-KR"));
+  setT("#hNoteOrig", HERITAGE_ORIG_N.toLocaleString("ko-KR"));
+  setT("#hNoteExt", HERITAGE_EXT_N.toLocaleString("ko-KR"));
+  const chips = $("#heritageChips");
+  if (chips && !chips.dataset.built){
+    chips.innerHTML = `<button type="button" class="hchip" data-hcat="all" aria-pressed="true">전체 <b>${total.toLocaleString("ko-KR")}</b></button>` +
+      HERITAGE_SECTIONS.map((sec, si) => `<button type="button" class="hchip" data-hcat="${si}" aria-pressed="false">${esc(sec.chip)} <b>${HERITAGE_SEC_N[si].toLocaleString("ko-KR")}</b></button>`).join("");
+    chips.dataset.built = "1";
+  }
+  if (chips){
+    $$("#heritageChips .hchip").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.hcat === "all" && heritageState.cat === "all") || (b.dataset.hcat !== "all" && +b.dataset.hcat === heritageState.cat))));
+  }
+  const list = heritageFiltered();
+  const shown = Math.min(heritageState.limit, list.length);
+  const catTitle = heritageState.cat === "all" ? "전체" : HERITAGE_SECTIONS[heritageState.cat].title;
+  const q = heritageState.search.trim();
+  setT("#heritageSummary", (q
+    ? `검색 ‘${q}’ · ${catTitle} ${list.length.toLocaleString("ko-KR")}개 표시`
+    : `${catTitle} ${list.length.toLocaleString("ko-KR")}개 표시 · 전체 ${total.toLocaleString("ko-KR")}개 (원본 ${HERITAGE_ORIG_N} + 확장 ${HERITAGE_EXT_N})`)
+    + (heritageState.masked ? " · 뜻 가림 — 카드를 눌러 하나씩 확인해요" : ""));
+  setT("#hFootLeft", `한국 문화유산 현판 한자 · ${catTitle} ${list.length.toLocaleString("ko-KR")}개`);
+  setT("#hFootCat", heritageState.cat === "all" ? "전체" : HERITAGE_SECTIONS[heritageState.cat].chip);
+  setT("#hFootShown", list.length ? `${shown.toLocaleString("ko-KR")} / ${list.length.toLocaleString("ko-KR")}` : "0");
+  if (!list.length){
+    body.innerHTML = `<div class="heritage-empty"><p>조건에 맞는 현판 한자가 없어요.</p><button type="button" class="btn" id="heritageReset">검색·분류 지우기</button></div>`;
+    const mw = $("#heritageMoreWrap"); if (mw) mw.hidden = true;
+    return;
+  }
+  const slice = list.slice(0, shown);
+  const bySec = new Map();
+  slice.forEach(it => { if (!bySec.has(it.s)) bySec.set(it.s, []); bySec.get(it.s).push(it); });
+  let out = "";
+  bySec.forEach((arr, si) => {
+    const sec = HERITAGE_SECTIONS[si];
+    const secTotal = list.filter(x => x.s === si).length;
+    const extOnly = arr.every(x => x.ext);
+    out += `<div class="hsection" data-hsec="${si}">
+      <div class="hsec-head">
+        <h2 class="hsec-title">${esc(sec.title)}</h2>${extOnly ? `<span class="hsec-ext">확장</span>` : ""}
+        <span class="hsec-n">${secTotal.toLocaleString("ko-KR")}개</span>
+      </div>
+      <div class="heritage-grid">${arr.map(heritageCardHtml).join("")}</div>
+    </div>`;
+  });
+  body.innerHTML = out;
+  const mw = $("#heritageMoreWrap"), mb = $("#heritageMore");
+  if (mw && mb){
+    mw.hidden = shown >= list.length;
+    mb.textContent = `더 보기 · ${(list.length - shown).toLocaleString("ko-KR")}개 남음`;
+  }
+}
+function copyHeritageHanja(h){
+  const done = () => toast(`‘${h}’ 복사했어요`);
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = h; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done();
+    } catch(e){ toast("복사하지 못했어요"); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(h).then(done, fallback);
+  } else fallback();
+}
+function initHeritage(){
+  const search = $("#heritageSearch");
+  if (!search || !$("#heritageBody")) return;
+  search.addEventListener("input", e => { heritageState.search = e.target.value; renderHeritage(); });
+  $("#heritageChips").addEventListener("click", e => {
+    const b = e.target.closest(".hchip");
+    if (!b) return;
+    heritageState.cat = b.dataset.hcat === "all" ? "all" : +b.dataset.hcat;
+    renderHeritage();
+  });
+  $("#heritageMask").addEventListener("click", () => {
+    heritageState.masked = !heritageState.masked;
+    heritageState.revealed.clear();
+    $("#heritageMask").setAttribute("aria-pressed", heritageState.masked ? "true" : "false");
+    renderHeritage(true);
+  });
+  $("#heritageBody").addEventListener("click", e => {
+    if (e.target.closest("#heritageReset")){
+      heritageState.search = ""; heritageState.cat = "all";
+      const s = $("#heritageSearch"); if (s) s.value = "";
+      renderHeritage(); return;
+    }
+    const copyBtn = e.target.closest("[data-hcopy]");
+    if (copyBtn){ copyHeritageHanja(copyBtn.dataset.hcopy); return; }
+    const rev = e.target.closest("[data-hreveal]");
+    if (rev){
+      const id = +rev.dataset.hreveal;
+      if (heritageState.revealed.has(id)) heritageState.revealed.delete(id); else heritageState.revealed.add(id);
+      renderHeritage(true);
+    }
+  });
+  $("#heritageMore").addEventListener("click", () => { heritageState.limit += HERITAGE_CHUNK; renderHeritage(true); });
+  renderHeritage();
 }
 
 /* ══════════ 02 · 한자 담기(시트) ══════════ */
@@ -3003,11 +3298,13 @@ function switchView(name){
   $("#view-learn").hidden = name !== "learn";
   $("#view-archive").hidden = name !== "archive";
   $("#view-exams").hidden = name !== "exams";
+  $("#view-heritage").hidden = name !== "heritage";
   if (name === "exams") openExamsView();
   if (name === "learn") renderLearn();
   else if (name === "book"){ bookState.initialized || initBookCursor(); renderBook(); }
   else if (name === "index") renderIndex();
   else if (name === "words") renderWords();
+  else if (name === "heritage") renderHeritage();
   window.scrollTo(0, 0);
 }
 
@@ -3359,6 +3656,7 @@ function init(){
     }
   });
 
+  initHeritage();
   initExams();
   renderCandidates();
   renderAll();
