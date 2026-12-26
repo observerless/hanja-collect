@@ -592,6 +592,191 @@
   .entry.is-jump{outline:2px solid var(--accent);outline-offset:-2px;background:rgba(75,100,150,.07)}
 
   /* ── responsive ── */
+  /* ── 기출문제 (3급 35~70회) ── */
+  #view-exams{max-width:1240px;margin:14px auto 64px;padding:0 18px}
+  #view-exams .exam-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+  .exam-toolbar .searchwrap{flex:1 1 180px;min-width:120px}
+  #examSearch{width:100%;min-height:40px;border:1px solid #d8d4c8;border-radius:3px;background:rgba(253,252,247,.92);padding:0 11px;font-family:inherit;font-size:14px;color:var(--ink)}
+  #examSearch:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .exam-toolbar .filters button{min-height:40px;padding:0 11px;font-size:12.5px}
+  .exam-toolbar .btn{min-height:40px;padding:0 12px;font-size:12.5px}
+  .exam-summary{font-size:12px;color:var(--muted);margin:0 2px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .exam-summary b{color:var(--ink);font-family:var(--mono)}
+  .exam-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .exam-loading{grid-column:1/-1;padding:28px 10px;text-align:center;color:var(--muted);font-size:13px}
+  .excard{background:var(--paper);border:1px solid #e7e3d7;border-radius:3px;box-shadow:0 8px 20px rgba(40,34,20,.10);padding:14px 15px 13px;display:flex;flex-direction:column;gap:5px;position:relative;min-width:0}
+  .excard-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+  .excard-no{color:var(--seal);font-weight:700}
+  .excard-title{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+  .excard-meta{font-size:11.5px;color:var(--muted);line-height:1.45;min-height:16px}
+  .excard-bar{height:5px;background:#e9e5da;border-radius:99px;overflow:hidden;margin-top:4px}
+  .excard-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .excard-stat{display:flex;gap:10px;font-size:12px;color:var(--ink-2)}
+  .excard-stat b{font-family:var(--mono);font-weight:700}
+  .excard-stat .warn b{color:var(--seal)}
+  .excard-btns{display:flex;gap:6px;margin-top:6px}
+  .excard-btns .btn{flex:1;min-height:44px;padding:0 8px;font-size:13px;border-radius:3px}
+  .excard-btns .btn.ex-main{flex:1.5}
+  .excard-btns .btn.ex-wrong{border-color:var(--seal);color:var(--seal)}
+
+  /* 풀이 화면 */
+  .exam-topbar{position:sticky;top:var(--app-top-h,56px);z-index:46;display:flex;align-items:center;gap:8px;background:rgba(247,244,237,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #e3e0d6;border-radius:3px;padding:7px 9px;margin:0 0 10px;box-shadow:0 3px 10px rgba(40,34,20,.08)}
+  .exam-topbar #examBack{min-height:40px;padding:0 11px;font-size:12.5px;flex:0 0 auto}
+  .exam-top-meta{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;line-height:1.2}
+  .exam-top-meta b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exam-top-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exam-top-sub .sec-pill{display:inline-block;background:var(--accent-soft);color:var(--accent-2);border-radius:99px;padding:1px 7px;font-weight:700;font-size:10.5px;margin-right:4px}
+  .exam-top-actions{display:flex;gap:5px;flex:0 0 auto}
+  .exam-top-actions .btn{min-height:40px;padding:0 9px;font-size:12px}
+  .exam-mobile-only{display:inline-flex}
+
+  .exam-solve-grid{display:block}
+  .exam-side{display:none;flex-direction:column;gap:10px;background:var(--paper);border:1px solid #e7e3d7;border-radius:3px;padding:13px 12px;box-shadow:0 8px 20px rgba(40,34,20,.10)}
+  .exam-side-seg{display:flex;gap:5px}
+  .exam-side-seg button{flex:1;min-height:38px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:700;cursor:pointer}
+  .exam-side-seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .exam-side-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+  .exam-sec-list{display:flex;flex-wrap:wrap;gap:4px}
+  .exam-sec-list button{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 7px;border:1px solid #ddd9cd;border-radius:99px;background:transparent;font-size:11px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+  .exam-sec-list button b{font-family:var(--mono);font-weight:600;font-size:10px;color:var(--muted)}
+  .exam-sec-list button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+  .exam-numgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+  .exam-numgrid button{min-height:32px;border:1px solid #ddd9cd;border-radius:2px;background:var(--card);font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink-2);cursor:pointer;padding:0}
+  .exam-numgrid button.is-ok{background:var(--ok-soft);border-color:#bcd9c8;color:var(--ok)}
+  .exam-numgrid button.is-bad{background:var(--seal-soft);border-color:#e3bfba;color:var(--seal)}
+  .exam-numgrid button.is-sel{outline:2px solid var(--accent);outline-offset:-1px;background:var(--accent);border-color:var(--accent);color:#fff}
+  .exam-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+  .exam-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .exam-side .btn{min-height:40px;font-size:12.5px}
+  .exam-wrongflag{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--seal)}
+
+  .exam-board{min-width:0;max-width:820px;margin:0 auto;width:100%}
+  .qcard{background:var(--paper);border:1px solid #e7e3d7;border-radius:3px;box-shadow:0 14px 34px rgba(40,34,20,.13),0 2px 5px rgba(40,34,20,.06);padding:16px 16px 14px}
+  .qcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .q-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .q-badge.alt{background:var(--seal)}
+  .q-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink-2)}
+  .q-num small{font-size:10.5px;color:var(--muted);font-weight:500}
+  .q-instr{margin:8px 0 0;font-size:13px;color:var(--ink-2);line-height:1.55;padding-left:9px;border-left:3px solid var(--accent-soft)}
+  .q-prompt{margin:13px 0 2px;font-size:25px;font-weight:800;line-height:1.45;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .q-prompt.sentence{font-size:19px;font-weight:700;line-height:1.7}
+  .q-prompt.choiceprompt{font-size:16px;font-weight:700;line-height:1.6;color:var(--ink-2)}
+  .q-prompt u,.exam-prompt u{text-decoration:none;border-bottom:3px solid var(--seal);padding-bottom:2px;color:var(--seal);font-weight:800}
+  .q-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 2px}
+  .q-choices.two{grid-template-columns:1fr 1fr}
+  .q-choices.many{grid-template-columns:1fr 1fr}
+  .q-choice{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border:1.5px solid #d9d5c9;border-radius:4px;background:var(--card);font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;line-height:1.35}
+  .q-choice:active{transform:translateY(1px)}
+  .q-choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .q-choice.is-correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+  .q-choice.is-wrong{border-color:var(--seal);background:var(--seal-soft);color:var(--seal)}
+  .q-choice:disabled{cursor:default;opacity:.92}
+  .q-inputrow{display:flex;gap:7px;margin:14px 0 2px}
+  #examInput{flex:1;min-width:0;min-height:52px;border:1.5px solid #cfcbbf;border-radius:4px;background:#fffef9;padding:0 13px;font-family:inherit;font-size:19px;font-weight:700;color:var(--ink)}
+  #examInput:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .q-inputrow .btn{min-height:52px;padding:0 14px;font-size:14px;flex:0 0 auto}
+  .q-hint{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+  .q-self{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+  .q-self span{font-size:12px;color:var(--muted);font-weight:700}
+  .q-self .btn{min-height:46px;font-size:13.5px;flex:1;min-width:104px}
+  .q-self .btn.ok{border-color:var(--ok);color:var(--ok)}
+  .q-self .btn.bad{border-color:var(--seal);color:var(--seal)}
+  .q-self .btn[aria-pressed="true"].ok{background:var(--ok);color:#fff}
+  .q-self .btn[aria-pressed="true"].bad{background:var(--seal);color:#fff}
+  .q-result{margin:12px 0 0;padding:10px 12px;border-radius:3px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .q-result.ok{background:var(--ok-soft);color:var(--ok);border:1px solid #bcd9c8}
+  .q-result.bad{background:var(--seal-soft);color:var(--seal);border:1px solid #e3bfba}
+  .q-result.pending{background:var(--warn-soft);color:var(--warn);border:1px solid #ecd7b5}
+  .q-result small{font-weight:600;font-size:12px;opacity:.85}
+  .q-expl{margin:12px 0 0;padding:13px 13px 12px;border:1px solid #e3e0d6;border-radius:3px;background:var(--card)}
+  .q-expl-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+  .q-expl-answer{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+  .q-expl-answer .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .q-expl-answer b.big{font-size:28px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+  .q-expl-answer span.read{font-size:18px;font-weight:700;color:var(--accent-2)}
+  .q-expl-answer span.alt{font-size:12px;color:var(--muted)}
+  .q-expl-mean{margin:9px 0 0;font-size:14px;line-height:1.65;color:var(--ink)}
+  .q-expl-chars{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .hchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd9cd;border-radius:3px;background:var(--paper);padding:5px 9px 5px 10px}
+  .hchip b{font-size:21px;font-weight:800;line-height:1}
+  .hchip i{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:600}
+  .q-expl-note{margin:9px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .q-expl-note.warn{color:var(--warn);font-weight:700}
+  .q-expl-tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .q-expl-tools .btn{min-height:40px;font-size:12.5px}
+  .q-expl-tools .btn[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff}
+  .q-collapsed{margin:12px 0 0;padding:11px 12px;border:1px dashed #d5d1c4;border-radius:3px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .q-collapsed .btn{min-height:40px;font-size:12.5px}
+
+  .exam-navbar{position:sticky;bottom:0;z-index:20;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:10px;background:linear-gradient(180deg,rgba(247,244,237,0),rgba(247,244,237,.94) 45%)}
+  .exam-navbar .btn{flex:1;min-height:54px;font-size:15.5px;border-radius:4px;background:var(--paper)}
+  .exam-navbar .btn.next{flex:1.5;background:var(--accent);border-color:var(--accent);color:#fff}
+  .exam-onlywrong{margin:0 0 9px;padding:9px 12px;border:1px solid #e3bfba;background:var(--seal-soft);border-radius:3px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--seal)}
+  .exam-onlywrong button{border:1px solid var(--seal);background:transparent;color:var(--seal);border-radius:3px;min-height:34px;padding:0 9px;font-size:11.5px;font-weight:700;cursor:pointer}
+
+  /* 번호 시트 */
+  .exsheet-sheet{width:min(720px,100%);max-width:100%;min-width:0}
+  .exsheet-secs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+  .exsheet-secs button{min-height:34px;padding:0 9px;border:1px solid #ddd9cd;border-radius:99px;background:transparent;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer}
+  .exsheet-nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .exsheet-nums button{min-height:42px;border:1px solid #ddd9cd;border-radius:3px;background:var(--card);font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
+  .exsheet-nums button.is-ok{background:var(--ok-soft);border-color:#bcd9c8;color:var(--ok)}
+  .exsheet-nums button.is-bad{background:var(--seal-soft);border-color:#e3bfba;color:var(--seal)}
+  .exsheet-nums button.is-sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .expdf-sheet{width:min(920px,100%);max-width:100%;min-width:0}
+  .expdf-sheet .sheet-body{min-width:0;overflow-x:hidden}
+  .expdf-img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);background:#fff}
+  .expdf-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+  .expdf-nav span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  @media (min-width:560px){
+    .q-choices.many{grid-template-columns:1fr 1fr}
+    .exsheet-nums{grid-template-columns:repeat(10,minmax(0,1fr))}
+  }
+  @media (min-width:640px){
+    .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .qcard{padding:20px 22px 18px}
+    .q-prompt{font-size:28px}
+    .q-prompt.sentence{font-size:21px}
+  }
+  @media (min-width:900px){
+    .exam-solve-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;align-items:start}
+    .exam-side{display:flex;position:sticky;top:calc(var(--app-top-h,56px) + 64px);max-height:calc(100vh - var(--app-top-h,56px) - 76px);overflow:auto}
+    .exam-mobile-only{display:none}
+    .exam-topbar .exam-top-actions .exam-pc-hide{display:none}
+    .exam-navbar{position:sticky}
+  }
+  @media (min-width:1000px){
+    .exam-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:1280px){
+    .exam-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    #view-exams{padding:0 8px;margin-top:10px}
+    .exam-topbar{padding:6px 7px;gap:6px}
+    .exam-topbar #examBack{padding:0 8px;min-height:38px}
+    .exam-top-actions .btn{min-height:38px;padding:0 8px}
+    .exam-summary{font-size:11px}
+    .excard-title{font-size:17px}
+    .qcard{padding:14px 13px 12px}
+    .q-prompt{font-size:23px}
+    .q-prompt.sentence{font-size:18px}
+    .q-choice{font-size:16.5px}
+    .exsheet-nums{grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
+
+  @media (min-width:761px) and (max-width:900px){
+    .topbar-in{flex-wrap:wrap;gap:6px 16px;padding:8px 16px 0}
+    .tabs{order:3;flex:0 0 100%;gap:18px;border-top:1px solid var(--line);padding-top:0}
+    .add-cta{min-height:36px;padding:0 13px;font-size:12.5px}
+  }
+  @media (max-width:760px){
+    .tabs{gap:9px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab{font-size:12.5px;letter-spacing:-.01em}
+    .tab .tab-n{font-size:9px;margin-left:3px}
+  }
   @media (max-width:760px){
     .topbar-in{flex-wrap:wrap;gap:4px 10px;padding:8px 14px 0}
     .brand{flex:1 1 auto}
@@ -701,6 +886,7 @@
       <button class="tab" type="button" role="tab" data-view="words" aria-selected="false">단어<span class="tab-n" id="tabWordN">0</span></button>
       <button class="tab" type="button" role="tab" data-view="learn" aria-selected="false">익히기<span class="tab-n" id="tabLearnN">0</span></button>
       <button class="tab" type="button" role="tab" data-view="archive" aria-selected="false">보관</button>
+      <button class="tab" type="button" role="tab" data-view="exams" aria-selected="false">기출문제<span class="tab-n" id="tabExamN">36</span></button>
     </nav>
     <button class="add-cta" id="openAdd" type="button">＋ 오늘 한자 담기</button>
   </div>
@@ -847,6 +1033,56 @@
       </section>
     </div>
   </section>
+
+  <!-- ═══════════ 기출문제 ═══════════ -->
+  <section id="view-exams" aria-label="기출문제" hidden>
+    <div id="examListPane">
+      <div class="panel" style="padding:16px 18px 14px;margin-bottom:12px">
+        <div class="sec-head" style="margin:0 0 6px">
+          <h2 class="sec-title">기출문제 <span class="mono" style="font-size:11px">3級 · 35~70회</span></h2>
+          <span class="sec-meta" id="examHeadMeta">36회 · 5,400문항</span>
+        </div>
+        <p class="learn-intro" style="margin-top:0">한국어문회 한자능력검정 3급 기출문제 36개 회차(35~70회)를 휴대폰·태블릿·PC에서 풀어 볼 수 있어요. 회차를 누르면 문제·정답·풀이·해석이 열리고, 진행도와 오답은 이 기기에 자동 저장됩니다.</p>
+      </div>
+      <div class="exam-toolbar">
+        <div class="searchwrap"><input id="examSearch" type="search" placeholder="회차·연도·영역 검색 (예: 70, 사자성어)" autocomplete="off" aria-label="기출문제 검색"></div>
+        <div class="filters" role="group" aria-label="기출 필터">
+          <button type="button" data-efilter="all" aria-pressed="true">전체 <b>36</b></button>
+          <button type="button" data-efilter="todo" aria-pressed="false">안 푼 회차 <b id="efTodoN">0</b></button>
+          <button type="button" data-efilter="wrong" aria-pressed="false">오답 있는 회차 <b id="efWrongN">0</b></button>
+        </div>
+        <button type="button" class="btn" id="examSortBtn" aria-label="정렬 바꾸기">정렬 <b id="examSortLabel" style="margin-left:4px">최신순</b></button>
+      </div>
+      <div class="exam-summary"><span id="examSummaryText"></span><span id="examSummaryProg"></span></div>
+      <div class="exam-grid" id="examGrid"></div>
+    </div>
+
+    <div id="examSolvePane" hidden>
+      <div class="exam-topbar">
+        <button class="btn" id="examBack" type="button">← 목록</button>
+        <div class="exam-top-meta">
+          <b id="examTopTitle">3급 70회 기출문제</b>
+          <span class="exam-top-sub"><span class="sec-pill" id="examTopSec">독음</span><span id="examTopCount">1 / 150</span></span>
+        </div>
+        <div class="exam-top-actions">
+          <button class="btn exam-mobile-only" id="examModeBtn" type="button">연습 모드</button>
+          <button class="btn exam-mobile-only" id="examSheetBtn" type="button">번호</button>
+          <button class="btn" id="examPdfBtn" type="button">📄 원본</button>
+        </div>
+      </div>
+      <div class="exam-solve-grid">
+        <aside class="exam-side" id="examSide" aria-label="문항 이동"></aside>
+        <div class="exam-board">
+          <div id="examOnlyWrongBar"></div>
+          <article class="qcard" id="examCard"></article>
+          <div class="exam-navbar">
+            <button class="btn" id="examPrev" type="button">← 이전</button>
+            <button class="btn next" id="examNext" type="button">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ── 한자 담기 시트 ── -->
@@ -936,6 +1172,36 @@
         <button class="btn" id="wCloseBtn" type="button">닫기</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ── 기출 문항 번호 시트 ── -->
+<div class="modal" id="examSheetModal" hidden>
+  <div class="modal-back" data-close-exsheet></div>
+  <div class="sheet exsheet-sheet" role="dialog" aria-modal="true" aria-labelledby="exSheetTitle">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">采字 · 3級 機出問題</span>
+        <h2 id="exSheetTitle">문항 번호</h2>
+      </div>
+      <button class="sheet-close" id="exSheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="examSheetBody"></div>
+  </div>
+</div>
+
+<!-- ── 기출 원본 문제지 ── -->
+<div class="modal" id="examPdfModal" hidden>
+  <div class="modal-back" data-close-expdf></div>
+  <div class="sheet expdf-sheet" role="dialog" aria-modal="true" aria-labelledby="exPdfTitle">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">采字 · 3級 機出問題</span>
+        <h2 id="exPdfTitle">📄 원본 문제지</h2>
+      </div>
+      <button class="sheet-close" id="exPdfClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="examPdfBody"></div>
   </div>
 </div>
 
@@ -2187,6 +2453,539 @@ function initPad(){
 }
 
 /* ══════════ 렌더링 총괄 & 이벤트 ══════════ */
+/* ══════════ 기출문제 (3급 35~70회) ══════════ */
+const EXAM_KEY = "chaeja_exam_progress_v1";
+const EXAM_BASE = "exams/";
+let EXAM_INDEX = null;
+const EXAM_CACHE = new Map();
+let EXAM_PROG = loadExamProg();
+const examState = { pane:"list", round:null, data:null, i:0, queue:null, onlyWrong:false,
+  mode:"practice", reveal:false, showAll:false, sort:"desc", q:"", filter:"all", pdfPage:null };
+
+function loadExamProg(){
+  try{
+    const raw = localStorage.getItem(EXAM_KEY);
+    const o = raw ? JSON.parse(raw) : null;
+    if (o && typeof o === "object" && o.rounds) return o;
+  }catch(_){}
+  return { v:1, rounds:{} };
+}
+function saveExamProg(){
+  try{ storeSet(EXAM_KEY, JSON.stringify(EXAM_PROG)); }catch(_){}
+}
+function examRoundProg(r){
+  const k = String(r);
+  if (!EXAM_PROG.rounds[k]) EXAM_PROG.rounds[k] = { resp:{}, ok:{}, note:{}, last:1, updated:0 };
+  const p = EXAM_PROG.rounds[k];
+  if (!p.resp) p.resp = {};
+  if (!p.ok) p.ok = {};
+  if (!p.note) p.note = {};
+  return p;
+}
+function examWrong(r, no){
+  const p = examRoundProg(r), k = String(no);
+  return p.ok[k] === false || !!p.note[k];
+}
+function examStats(r){
+  const p = examRoundProg(r);
+  let done = 0, ok = 0, wrong = 0, noted = 0;
+  Object.keys(p.ok).forEach(no => {
+    if (p.ok[no] === true || p.ok[no] === false){
+      done++;
+      if (p.ok[no]) ok++; else wrong++;
+    }
+  });
+  Object.keys(p.note).forEach(no => { if (p.note[no] && p.ok[no] !== false) noted++; });
+  return { done, ok, wrong, noted, last: p.last || 1 };
+}
+async function loadExamIndex(){
+  if (EXAM_INDEX) return EXAM_INDEX;
+  const res = await fetch(EXAM_BASE + "index.json", { cache:"no-cache" });
+  if (!res.ok) throw new Error("index " + res.status);
+  EXAM_INDEX = await res.json();
+  const tn = $("#tabExamN"); if (tn && EXAM_INDEX.rounds) tn.textContent = String(EXAM_INDEX.rounds.length);
+  return EXAM_INDEX;
+}
+async function loadExamRound(r){
+  if (EXAM_CACHE.has(r)) return EXAM_CACHE.get(r);
+  const res = await fetch(EXAM_BASE + "r" + r + ".json", { cache:"no-cache" });
+  if (!res.ok) throw new Error("round " + res.status);
+  const d = await res.json();
+  EXAM_CACHE.set(r, d);
+  return d;
+}
+function examFmt(s){
+  return esc(String(s == null ? "" : s))
+    .replace(/&lt;u&gt;/g, "<u>").replace(/&lt;\/u&gt;/g, "</u>")
+    .replace(/\n/g, "<br>");
+}
+function examChoiceLabel(ch){
+  const m = String(ch || "").match(/^\s*([①-⑳㉠-㉻]|\([가-하]\))/);
+  return m ? m[1] : String(ch || "").trim().slice(0, 2);
+}
+function examChoiceCorrect(item, val){
+  const label = examChoiceLabel(val);
+  const ans = String(item.answer || "");
+  if (!ans || !label) return false;
+  if (ans.replace(/\s/g, "").indexOf(label) >= 0) return true;
+  return examCompact(ans) === examCompact(val);
+}
+function examCompact(s){ return String(s || "").replace(/\s+/g, ""); }
+function examShortCorrect(item, val){
+  const v = examCompact(val);
+  if (!v) return false;
+  const ans = String(item.answer || "");
+  const alts = ans.split(/[\/,]/).map(a => examCompact(a)).filter(Boolean);
+  if (alts.indexOf(v) >= 0) return true;
+  if (examCompact(ans) === v) return true;
+  return false;
+}
+function examCur(){
+  const d = examState.data; if (!d) return null;
+  const no = examQueueNos()[examState.i];
+  return d.items.find(x => x.no === no) || d.items[0];
+}
+function examQueueNos(){
+  const d = examState.data; if (!d) return [];
+  return examState.queue || d.items.map(x => x.no);
+}
+
+/* ── 목록 ── */
+async function openExamsView(){
+  if (examState.pane === "solve" && examState.data){
+    $("#examListPane").hidden = true; $("#examSolvePane").hidden = false;
+    renderExamSolve();
+  } else {
+    examState.pane = "list";
+    $("#examListPane").hidden = false; $("#examSolvePane").hidden = true;
+    renderExamList();
+  }
+  syncAppTopH();
+}
+async function renderExamList(){
+  const wrap = $("#examGrid");
+  if (!EXAM_INDEX){
+    wrap.innerHTML = '<div class="exam-loading">기출문제를 불러오는 중…</div>';
+    try{ await loadExamIndex(); }
+    catch(e){ wrap.innerHTML = '<div class="exam-loading">기출문제 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>'; return; }
+  }
+  const rounds = EXAM_INDEX.rounds || [];
+  let todo = 0, wrongRounds = 0, allDone = 0, allOk = 0, allWrong = 0;
+  rounds.forEach(m => {
+    const st = examStats(m.round);
+    if (st.done < m.count) todo++;
+    if (st.wrong + st.noted > 0) wrongRounds++;
+    allDone += st.done; allOk += st.ok; allWrong += st.wrong + st.noted;
+  });
+  const efT = $("#efTodoN"), efW = $("#efWrongN");
+  if (efT) efT.textContent = todo; if (efW) efW.textContent = wrongRounds;
+  let list = rounds.slice().sort((a, b) => examState.sort === "desc" ? b.round - a.round : a.round - b.round);
+  const q = examState.q.trim();
+  if (q){
+    list = list.filter(m => (m.title + " " + (m.dateText || "") + " " + (m.date || "") + " " + (m.sections || []).map(s => s.name).join(" ")).indexOf(q) >= 0);
+  }
+  if (examState.filter === "todo") list = list.filter(m => examStats(m.round).done < m.count);
+  if (examState.filter === "wrong") list = list.filter(m => { const st = examStats(m.round); return st.wrong + st.noted > 0; });
+  const sumT = $("#examSummaryText"), sumP = $("#examSummaryProg");
+  if (sumT) sumT.textContent = `회차 ${list.length}개 표시 · 36개 회차 · 5,400문항 (3급 35~70회)`;
+  if (sumP) sumP.innerHTML = `전체 진행 <b>${allDone}</b> / ${rounds.length * 150} · 정답 <b>${allOk}</b> · 오답 <b>${allWrong}</b>`;
+  if (!list.length){ wrap.innerHTML = '<div class="exam-loading">조건에 맞는 회차가 없어요.</div>'; return; }
+  wrap.innerHTML = list.map(examCardHtml).join("");
+}
+function examCardHtml(meta){
+  const st = examStats(meta.round);
+  const pct = Math.min(100, Math.round(st.done / meta.count * 100));
+  const secNames = [];
+  (meta.sections || []).forEach(s => { if (secNames.indexOf(s.name) < 0) secNames.push(s.name); });
+  const date = esc(meta.dateText || meta.date || "");
+  const wrongN = st.wrong + st.noted;
+  return `<article class="excard" data-round="${meta.round}">
+    <div class="excard-top"><span class="excard-no">제${meta.round}회</span><span class="excard-date">${date}</span></div>
+    <h3 class="excard-title">${esc(meta.title)}</h3>
+    <div class="excard-meta">${meta.count}문항 · ${secNames.slice(0, 4).map(esc).join(" · ")}${secNames.length > 4 ? " 외" : ""}</div>
+    <div class="excard-bar"><i style="width:${pct}%"></i></div>
+    <div class="excard-stat"><span>진행 <b>${st.done}</b>/${meta.count}</span><span>정답 <b>${st.ok}</b></span><span class="${wrongN ? "warn" : ""}">오답 <b>${wrongN}</b></span></div>
+    <div class="excard-btns">
+      <button type="button" class="btn navy ex-main" data-eact="${st.done ? "resume" : "fresh"}">${st.done ? "이어풀기 · " + st.last + "번" : "풀기"}</button>
+      ${wrongN ? `<button type="button" class="btn ex-wrong" data-eact="wrong">오답만 (${wrongN})</button>` : ""}
+      ${st.done ? `<button type="button" class="btn ex-fresh" data-eact="fresh">처음부터</button>` : ""}
+    </div>
+  </article>`;
+}
+
+/* ── 회차 열기 / 이동 ── */
+async function openExamRound(r, startNo, onlyWrong){
+  try{
+    const data = await loadExamRound(r);
+    examState.data = data; examState.round = r; examState.pane = "solve";
+    examState.reveal = false; examState.showAll = false;
+    if (onlyWrong){
+      const p = examRoundProg(r);
+      const nos = data.items.filter(it => examWrong(r, it.no)).map(it => it.no);
+      examState.queue = nos.length ? nos : data.items.map(it => it.no);
+      examState.onlyWrong = true;
+    } else { examState.queue = null; examState.onlyWrong = false; }
+    const nos = examQueueNos();
+    let no = startNo || (examRoundProg(r).last || 1);
+    let idx = nos.indexOf(no);
+    if (idx < 0) idx = 0;
+    examState.i = idx;
+    $("#examListPane").hidden = true; $("#examSolvePane").hidden = false;
+    renderExamSolve();
+    window.scrollTo(0, 0);
+  }catch(e){ toast("기출문제를 불러오지 못했어요"); }
+}
+function examGoNo(no){
+  const nos = examQueueNos();
+  const i = nos.indexOf(no);
+  if (i >= 0){ examState.i = i; examState.reveal = false; renderExamSolve(); }
+  else { examState.queue = null; examState.onlyWrong = false; const j = examQueueNos().indexOf(no); examState.i = j < 0 ? 0 : j; examState.reveal = false; renderExamSolve(); }
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+function examStep(delta){
+  const nos = examQueueNos();
+  const ni = examState.i + delta;
+  if (ni < 0){ toast("첫 문항이에요"); return; }
+  if (ni >= nos.length){ toast(examState.onlyWrong ? "오답 문항을 다 풀었어요" : "마지막 문항이에요"); return; }
+  examState.i = ni; examState.reveal = false; renderExamSolve();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+/* ── 풀이 화면 ── */
+function renderExamSolve(){
+  const d = examState.data; if (!d) return;
+  const it = examCur(); if (!it) return;
+  const nos = examQueueNos();
+  const p = examRoundProg(examState.round);
+  const total = d.items.length;
+  $("#examTopTitle").textContent = d.title;
+  $("#examTopSec").textContent = it.section || "기출";
+  $("#examTopCount").textContent = examState.onlyWrong
+    ? `오답 ${examState.i + 1} / ${nos.length} · ${it.no}번`
+    : `${it.no} / ${total}`;
+  const mb = $("#examModeBtn");
+  if (mb) mb.textContent = examState.mode === "practice" ? "연습 모드" : "실전 모드";
+  $("#examOnlyWrongBar").innerHTML = examState.onlyWrong
+    ? `<div class="exam-onlywrong"><span>오답만 다시 풀기 · ${nos.length}문항 (${examState.i + 1}/${nos.length})</span><button type="button" data-eact="exitonly">전체로 돌아가기</button></div>` : "";
+  renderExamSide(it);
+  renderExamCard(it, p);
+  $("#examPrev").disabled = examState.i <= 0;
+  const nb = $("#examNext");
+  nb.textContent = examState.i >= nos.length - 1 ? (examState.onlyWrong ? "오답 끝" : "마지막 문항") : "다음 →";
+  p.last = it.no; saveExamProg();
+}
+function renderExamSide(it){
+  const d = examState.data, p = examRoundProg(examState.round);
+  const side = $("#examSide"); if (!side) return;
+  const secs = d.sections || [];
+  side.innerHTML = `
+    <div class="exam-side-seg" role="group" aria-label="풀이 모드">
+      <button type="button" data-emode="practice" aria-pressed="${examState.mode === "practice"}">연습 모드</button>
+      <button type="button" data-emode="exam" aria-pressed="${examState.mode === "exam"}">실전 모드</button>
+    </div>
+    <div class="exam-side-label">영역별 이동</div>
+    <div class="exam-sec-list">${secs.map(s => `<button type="button" data-jump="${s.a}" class="${it.no >= s.a && it.no <= s.b ? "on" : ""}"><b>${s.a}–${s.b}</b>${esc(s.name)}</button>`).join("")}</div>
+    <div class="exam-side-label">문항 번호 (${d.items.length})</div>
+    <div class="exam-numgrid">${d.items.map(x => {
+      const o = p.ok[String(x.no)];
+      const bad = examWrong(examState.round, x.no);
+      return `<button type="button" data-jump="${x.no}" class="${x.no === it.no ? "is-sel" : (bad ? "is-bad" : (o === true ? "is-ok" : ""))}" aria-label="${x.no}번">${x.no}</button>`;
+    }).join("")}</div>
+    <div class="exam-legend"><span><i style="background:var(--ok)"></i>맞음</span><span><i style="background:var(--seal)"></i>오답</span><span><i style="background:var(--accent)"></i>현재</span></div>
+    <button type="button" class="btn" data-eact="pdf">📄 원본 문제지 보기</button>
+  `;
+}
+function renderExamCard(it, p){
+  const k = String(it.no);
+  const resp = p.resp[k] !== undefined ? p.resp[k] : "";
+  const ok = p.ok[k];
+  const practice = examState.mode === "practice";
+  const revealed = examState.reveal || examState.showAll || (practice && ok !== undefined);
+  const prompt = it.prompt || "";
+  const instrText = it.instruction || "";
+  const promptIsInstr = !!prompt && prompt === instrText;
+  const isSentence = /\s/.test(prompt) || prompt.length > 14;
+  const promptCls = it.kind === "choice" ? "choiceprompt" : (isSentence ? "sentence" : "");
+  let answerHtml = "";
+
+  if (it.kind === "choice" && it.choices && it.choices.length){
+    const cols = it.choices.length <= 2 ? "two" : (it.choices.length <= 6 ? "" : "many");
+    answerHtml = `<div class="q-choices ${cols}" role="group" aria-label="선지">${it.choices.map((ch, i) => {
+      const sel = resp === ch;
+      let cls = "";
+      if (revealed && sel) cls = examChoiceCorrect(it, ch) ? " is-correct" : " is-wrong";
+      else if (revealed && examChoiceCorrect(it, ch)) cls = " is-correct";
+      return `<button type="button" class="q-choice${cls}" data-choice="${i}" aria-pressed="${sel}">${esc(ch)}</button>`;
+    }).join("")}</div>`;
+    if (!practice && ok === undefined){
+      answerHtml += `<div class="q-inputrow"><button type="button" class="btn navy" id="examSubmit" style="flex:1">정답 확인</button></div>`;
+    }
+  } else if (it.kind === "hanja"){
+    answerHtml = `<div class="q-inputrow"><input id="examInput" type="text" value="${esc(resp)}" placeholder="(선택) 직접 써 보기 — 비워도 돼요" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력"><button type="button" class="btn navy" id="examSubmit">정답·풀이 보기</button></div>
+      <p class="q-hint">한자 쓰기는 키보드 입력이 불편하니, 눈으로 확인하고 <b>맞았어요 / 틀렸어요</b>로 채점해요.</p>`;
+  } else {
+    answerHtml = `<div class="q-inputrow"><input id="examInput" type="text" value="${esc(resp)}" placeholder="답 입력 — Enter로 확인" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="답 입력"><button type="button" class="btn navy" id="examSubmit">정답 확인</button></div>`;
+    if (!practice && ok === undefined) answerHtml += `<p class="q-hint">실전 모드 — 답을 고른 뒤 <b>정답 확인</b>을 누르면 채점돼요.</p>`;
+  }
+
+  let selfHtml = "";
+  if (revealed && ok === undefined){
+    selfHtml = `<div class="q-self"><span>스스로 채점</span>
+      <button type="button" class="btn ok" data-self="1" aria-pressed="${ok === true}">맞았어요</button>
+      <button type="button" class="btn bad" data-self="0" aria-pressed="${ok === false}">틀렸어요</button></div>`;
+  }
+
+  let resultHtml = "";
+  if (revealed){
+    if (ok === true) resultHtml = `<div class="q-result ok">✓ 정답이에요 <small>${esc(it.answer || "")}</small></div>`;
+    else if (ok === false) resultHtml = `<div class="q-result bad">✕ 아쉬워요 — 정답은 <b>${esc(it.answer || "(원본 답안지 공란)")}</b></div>`;
+    else resultHtml = `<div class="q-result pending">정답을 확인해 보세요 <small>${esc(it.answer || "(원본 답안지 공란)")}</small></div>`;
+  }
+
+  const ex = it.explanation || {};
+  const chars = ex.chars || [];
+  let explHtml = "";
+  if (revealed){
+    const big = ex.word || it.answer || "";
+    const altAns = (it.kind !== "choice" && it.answer && it.answer !== ex.word && it.answer !== ex.reading) ? `<span class="alt">답안지 표기: ${esc(it.answer)}</span>` : "";
+    explHtml = `<div class="q-expl">
+      <div class="q-expl-top">
+        <div class="q-expl-answer"><span class="lbl">정답 · 풀이</span><b class="big">${esc(big)}</b>${ex.reading ? `<span class="read">${esc(ex.reading)}</span>` : ""}${altAns}</div>
+      </div>
+      ${ex.meaning ? `<p class="q-expl-mean">${esc(ex.meaning)}</p>` : ""}
+      ${chars.length ? `<div class="q-expl-chars">${chars.map(c => `<span class="hchip"><b>${esc(c.c)}</b><i>${esc(c.hun || "")}</i></span>`).join("")}</div>` : ""}
+      ${ex.note ? `<p class="q-expl-note">${esc(ex.note)}</p>` : ""}
+      ${ex.context ? `<p class="q-expl-note">${esc(ex.context)}</p>` : ""}
+      <div class="q-expl-tools">
+        <button type="button" class="btn" id="examWrongBtn" aria-pressed="${examWrong(examState.round, it.no)}">${examWrong(examState.round, it.no) ? "오답노트 해제" : "오답노트 담기"}</button>
+        <button type="button" class="btn" id="examPdfBtn2">📄 원본 ${it.page ? it.page + "쪽" : "문제지"}</button>
+      </div>
+    </div>`;
+  } else if (ok === undefined) {
+    explHtml = `<div class="q-collapsed"><span>풀이·해석은 답을 확인하면 보여요.</span><button type="button" class="btn" id="examRevealBtn">풀이 보기</button></div>`;
+  }
+  if (revealed && !practice && ok === undefined && it.kind !== "hanja"){
+    // exam mode, revealed before grading
+    resultHtml = resultHtml;
+  }
+  $("#examCard").innerHTML = `
+    <div class="qcard-top"><span class="q-badge">${esc(it.section || "기출")}</span><span class="q-num">${it.no}<small> / ${examState.data.items.length}</small></span></div>
+    ${instrText && !promptIsInstr ? `<p class="q-instr">${esc(instrText)}</p>` : ""}
+    ${promptIsInstr
+      ? `<div class="q-prompt choiceprompt">${examFmt(prompt)}</div>`
+      : `<div class="q-prompt ${promptCls}">${prompt ? examFmt(prompt) : '<span style="color:var(--muted);font-weight:600">(문제 없음)</span>'}</div>`}
+    ${answerHtml}
+    ${selfHtml}
+    ${resultHtml}
+    ${explHtml}
+  `;
+}
+
+/* ── 번호 시트 ── */
+function openExamSheet(){
+  const d = examState.data; if (!d) return;
+  const it = examCur();
+  const p = examRoundProg(examState.round);
+  const secs = d.sections || [];
+  $("#examSheetBody").innerHTML = `<div class="exsheet-secs">${secs.map(s => `<button type="button" data-jump="${s.a}">${s.a}–${s.b} ${esc(s.name)}</button>`).join("")}</div>
+    <div class="exsheet-nums">${d.items.map(x => {
+      const o = p.ok[String(x.no)];
+      const bad = examWrong(examState.round, x.no);
+      return `<button type="button" data-jump="${x.no}" class="${x.no === it.no ? "is-sel" : (bad ? "is-bad" : (o === true ? "is-ok" : ""))}">${x.no}</button>`;
+    }).join("")}</div>
+    <div class="exam-legend" style="margin-top:10px"><span><i style="background:var(--ok)"></i>맞음</span><span><i style="background:var(--seal)"></i>오답</span><span><i style="background:var(--accent)"></i>현재</span></div>`;
+  $("#examSheetModal").hidden = false;
+  document.body.classList.add("modal-open");
+}
+function closeExamSheet(){ $("#examSheetModal").hidden = true; document.body.classList.remove("modal-open"); }
+
+/* ── 원본 문제지 ── */
+function openExamPdf(page){
+  const d = examState.data; if (!d) return;
+  const it = examCur();
+  const qp = d.qpages && d.qpages.length ? d.qpages : [1, 2];
+  let pg = page || (it && it.page) || qp[0];
+  if (qp.indexOf(pg) < 0) pg = qp[0];
+  examState.pdfPage = pg;
+  const idx = qp.indexOf(pg);
+  $("#exPdfTitle").textContent = `📄 원본 문제지 · ${d.title}`;
+  $("#examPdfBody").innerHTML = `<img class="expdf-img" src="${EXAM_BASE}pages/r${d.round}-p${pg}.jpg" alt="${esc(d.title)} 문제지 ${pg}쪽" loading="lazy">
+    <div class="expdf-nav"><button type="button" class="btn" data-pdfnav="-1" ${idx <= 0 ? "disabled" : ""}>← 이전 쪽</button>
+    <span>문제지 ${idx + 1} / ${qp.length}쪽 (${pg}쪽)</span>
+    <button type="button" class="btn" data-pdfnav="1" ${idx >= qp.length - 1 ? "disabled" : ""}>다음 쪽 →</button></div>`;
+  $("#examPdfModal").hidden = false;
+  document.body.classList.add("modal-open");
+}
+function closeExamPdf(){ $("#examPdfModal").hidden = true; if ($("#examSheetModal").hidden) document.body.classList.remove("modal-open"); }
+
+/* ── 선택·채점 ── */
+function examChoose(i){
+  const it = examCur(); if (!it || !it.choices) return;
+  const ch = it.choices[i]; if (ch == null) return;
+  const p = examRoundProg(examState.round); const k = String(it.no);
+  const practice = examState.mode === "practice";
+  if (examState.reveal && practice && p.ok[k] !== undefined) return; // already graded
+  p.resp[k] = ch; p.last = it.no; p.updated = Date.now();
+  if (practice){
+    p.ok[k] = examChoiceCorrect(it, ch);
+    examState.reveal = true;
+  }
+  saveExamProg();
+  renderExamSolve();
+}
+function examSubmit(){
+  const it = examCur(); if (!it) return;
+  const p = examRoundProg(examState.round); const k = String(it.no);
+  if (it.kind === "choice"){
+    const v = p.resp[k];
+    if (!v || it.choices.indexOf(v) < 0){ toast("선지를 먼저 골라 주세요"); return; }
+    p.ok[k] = examChoiceCorrect(it, v);
+    p.last = it.no; p.updated = Date.now(); examState.reveal = true;
+    saveExamProg(); renderExamSolve(); return;
+  }
+  const inp = $("#examInput");
+  const val = inp ? inp.value.trim() : (p.resp[k] || "");
+  if (it.kind === "hanja"){
+    if (val){ p.resp[k] = val; p.last = it.no; p.updated = Date.now(); }
+    examState.reveal = true; saveExamProg(); renderExamSolve(); return;
+  }
+  if (!val){ toast("답을 입력해 주세요"); return; }
+  p.resp[k] = val; p.last = it.no; p.updated = Date.now();
+  p.ok[k] = examShortCorrect(it, val);
+  examState.reveal = true;
+  saveExamProg(); renderExamSolve();
+  toast(p.ok[k] ? "정답이에요" : "아쉬워요 — 풀이를 확인해 보세요");
+}
+function examSelfGrade(v){
+  const it = examCur(); if (!it) return;
+  const p = examRoundProg(examState.round); const k = String(it.no);
+  p.ok[k] = !!v; p.last = it.no; p.updated = Date.now();
+  examState.reveal = true; saveExamProg(); renderExamSolve();
+}
+function examToggleWrong(){
+  const it = examCur(); if (!it) return;
+  const p = examRoundProg(examState.round); const k = String(it.no);
+  p.note[k] = !p.note[k]; p.updated = Date.now();
+  saveExamProg(); renderExamSolve();
+  toast(p.note[k] ? "오답노트에 담았어요" : "오답노트에서 뺐어요");
+}
+
+/* ── 이벤트 ── */
+function syncAppTopH(){
+  const tb = document.querySelector(".topbar");
+  if (tb) document.documentElement.style.setProperty("--app-top-h", tb.offsetHeight + "px");
+}
+function initExams(){
+  syncAppTopH();
+  window.addEventListener("resize", syncAppTopH);
+
+  $("#examGrid").addEventListener("click", e => {
+    const card = e.target.closest(".excard"); if (!card) return;
+    const r = +card.dataset.round;
+    const btn = e.target.closest("button[data-eact]");
+    const act = btn ? btn.dataset.eact : (examStats(r).done ? "resume" : "fresh");
+    if (act === "wrong") openExamRound(r, null, true);
+    else if (act === "fresh") openExamRound(r, 1, false);
+    else openExamRound(r, examRoundProg(r).last || 1, false);
+  });
+  $("#examSearch").addEventListener("input", e => { examState.q = e.target.value; renderExamList(); });
+  $$("#view-exams .exam-toolbar .filters button").forEach(b => b.addEventListener("click", () => {
+    examState.filter = b.dataset.efilter;
+    $$("#view-exams .exam-toolbar .filters button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    renderExamList();
+  }));
+  $("#examSortBtn").addEventListener("click", () => {
+    examState.sort = examState.sort === "desc" ? "asc" : "desc";
+    $("#examSortLabel").textContent = examState.sort === "desc" ? "최신순" : "오래된순";
+    renderExamList();
+  });
+
+  $("#examBack").addEventListener("click", () => { examState.pane = "list"; $("#examSolvePane").hidden = true; $("#examListPane").hidden = false; renderExamList(); window.scrollTo(0, 0); });
+  $("#examPrev").addEventListener("click", () => examStep(-1));
+  $("#examNext").addEventListener("click", () => examStep(1));
+  $("#examModeBtn").addEventListener("click", () => {
+    examState.mode = examState.mode === "practice" ? "exam" : "practice";
+    examState.reveal = examState.mode === "exam" ? false : (examRoundProg(examState.round).ok[String(examCur().no)] !== undefined);
+    toast(examState.mode === "practice" ? "연습 모드 — 풀면 바로 정답·풀이가 보여요" : "실전 모드 — 정답 확인 후 채점해요");
+    renderExamSolve();
+  });
+  $("#examSheetBtn").addEventListener("click", openExamSheet);
+  $("#exSheetClose").addEventListener("click", closeExamSheet);
+  $("#examSheetModal").addEventListener("click", e => { if (e.target.closest("[data-close-exsheet]")) closeExamSheet(); });
+  $("#examPdfBtn").addEventListener("click", () => openExamPdf());
+  $("#exPdfClose").addEventListener("click", closeExamPdf);
+  $("#examPdfModal").addEventListener("click", e => {
+    if (e.target.closest("[data-close-expdf]")){ closeExamPdf(); return; }
+    const nb = e.target.closest("[data-pdfnav]");
+    if (nb){
+      const d = examState.data; const qp = (d.qpages && d.qpages.length) ? d.qpages : [1, 2];
+      const i = qp.indexOf(examState.pdfPage) + (+nb.dataset.pdfnav);
+      if (i >= 0 && i < qp.length) openExamPdf(qp[i]);
+    }
+  });
+
+  $("#examSide").addEventListener("click", e => {
+    const j = e.target.closest("[data-jump]");
+    if (j){ examGoNo(+j.dataset.jump); return; }
+    const m = e.target.closest("[data-emode]");
+    if (m){ examState.mode = m.dataset.emode; examState.reveal = false; renderExamSolve(); return; }
+    if (e.target.closest('[data-eact="pdf"]')) openExamPdf();
+  });
+  const sheetBody = $("#examSheetBody");
+  sheetBody.addEventListener("click", e => {
+    const j = e.target.closest("[data-jump]");
+    if (j){ closeExamSheet(); examGoNo(+j.dataset.jump); }
+  });
+  $("#examOnlyWrongBar").addEventListener("click", e => {
+    if (e.target.closest('[data-eact="exitonly"]')){ examState.queue = null; examState.onlyWrong = false; examState.i = 0; renderExamSolve(); }
+  });
+
+  const card = $("#examCard");
+  card.addEventListener("click", e => {
+    const ch = e.target.closest("[data-choice]");
+    if (ch){ examChoose(+ch.dataset.choice); return; }
+    const sf = e.target.closest("[data-self]");
+    if (sf){ examSelfGrade(sf.dataset.self === "1"); return; }
+    if (e.target.closest("#examSubmit")){ examSubmit(); return; }
+    if (e.target.closest("#examRevealBtn")){ examState.reveal = true; renderExamSolve(); return; }
+    if (e.target.closest("#examWrongBtn")){ examToggleWrong(); return; }
+    if (e.target.closest("#examPdfBtn2")){ openExamPdf(); return; }
+  });
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target && e.target.id === "examInput"){
+      e.preventDefault(); examSubmit();
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (state.view !== "exams") return;
+    if (e.key === "Escape"){ closeExamSheet(); closeExamPdf(); return; }
+    if (!$("#examPdfModal").hidden || !$("#examSheetModal").hidden) return;
+    if (examState.pane !== "solve" || !examState.data) return;
+    const ae = document.activeElement;
+    const tag = ae && ae.tagName;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag || "")){
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight"){ ae.blur(); }
+      else return;
+    }
+    const it = examCur(); if (!it) return;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); examStep(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); examStep(1); }
+    else if (e.key === "Enter"){
+      e.preventDefault();
+      const p = examRoundProg(examState.round); const ok = p.ok[String(it.no)];
+      if (!examState.reveal){ examState.reveal = true; renderExamSolve(); }
+      else if (ok === undefined && it.kind !== "hanja"){ examSubmit(); }
+      else examStep(1);
+    } else if (e.key === " "){
+      e.preventDefault();
+      examState.reveal = !examState.reveal;
+      renderExamSolve();
+    } else if (/^[1-9]$/.test(e.key) && it.kind === "choice" && it.choices && +e.key <= it.choices.length){
+      examChoose(+e.key - 1);
+    } else if (e.key === "p" || e.key === "P"){ openExamPdf(); }
+  });
+}
+
 function renderAll(){
   updateStats();
   renderBook();
@@ -2203,6 +3002,8 @@ function switchView(name){
   $("#view-words").hidden = name !== "words";
   $("#view-learn").hidden = name !== "learn";
   $("#view-archive").hidden = name !== "archive";
+  $("#view-exams").hidden = name !== "exams";
+  if (name === "exams") openExamsView();
   if (name === "learn") renderLearn();
   else if (name === "book"){ bookState.initialized || initBookCursor(); renderBook(); }
   else if (name === "index") renderIndex();
@@ -2558,6 +3359,7 @@ function init(){
     }
   });
 
+  initExams();
   renderCandidates();
   renderAll();
 }
